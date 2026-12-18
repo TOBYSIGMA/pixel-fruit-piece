@@ -816,12 +816,36 @@ button,.bf-slot{-webkit-touch-callout:none;-webkit-tap-highlight-color:transpare
 
 </style>
 <style>
-#testRefill[hidden]{display:none!important}
-#testRefill{font-size:12px;padding:4px 8px;min-height:28px;white-space:nowrap;color:#302011}
-#modal-inventory .bf-modal-header:has(#testRefill:not([hidden])) .w-6{display:none}
 </style>
-</head>
-<body>
+<meta name="theme-color" content="#096c73"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pixel Fruit Piece">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon.png" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="pfp-build" content="pfp-2026121801"></head>
+<body><style>
+#bootPfp{position:fixed;inset:0;z-index:2147483646;background:#0a838c;color:#fff3c2;display:grid;place-content:center;text-align:center;padding:24px;font:bold 16px/1.6 monospace}
+#bootPfp b{font-size:clamp(21px,5vw,36px);text-shadow:3px 3px #633043;color:#ffd964}
+#bootPfp a{padding:8px;color:#fff6df;text-decoration:underline}#bootPfp:before{content:"";height:14px;background:repeating-linear-gradient(90deg,#ffcb55 0 14px,transparent 14px 20px);animation:pfpload .9s steps(5) infinite}
+@keyframes pfpload{to{background-position:20px 0}}
+</style>
+<div id="bootPfp"><b>PIXEL FRUIT PIECE</b><span id="loadLine">Đang đọc dữ liệu trò chơi…</span><a hidden href="./">Mở lại bản ổn định</a></div>
+<script>
+const RELEASE=/*release*/{"version":"1.0.0","build":"2026121801","date":"2026-12-18","saveSchema":7,"compatibility":{"protocol":1,"minSave":3},"notes":{"vi":{"new":"Cài game, chơi offline, tải trước bản mới và chuyển nhân vật bằng JSON.","balance":"Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.","fixes":"Kiểm tra backup, chặn cập nhật khi đang chiến đấu và nhả điều khiển khi đổi ứng dụng."},"en":{"new":"Install the game, play offline, preload updates and transfer a captain via JSON.","balance":"EXP, Beli, damage and fruit odds are unchanged.","fixes":"Verified backups, safe update gates and input release when switching apps."}}}/*end*/;
+const pfpTrial=new URLSearchParams(location.search).get('pfpTrial');
+let pfpBooted=false,pfpBroken=false,pfpPrompt=null;
+function pfpRecovery(){
+ if(pfpBooted)return;
+ pfpBroken=true;
+ document.getElementById('loadLine').textContent='Khởi động chưa hoàn tất. Chưa xác nhận bản mới.';
+ const a=document.querySelector('#bootPfp a');a.hidden=false;
+ if(location.protocol==='file:')a.href=location.pathname
+}
+addEventListener('error',pfpRecovery);
+const pfpTimeout=setTimeout(pfpRecovery,45000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pfpPrompt=e});
+document.getElementById('loadLine').textContent=pfpTrial?'Đang kiểm tra bản mới…':navigator.serviceWorker?.controller?'Đang mở hải trình đã lưu…':'Đang đọc bản đồ và âm thanh…';
+</script>
+
   <!-- GRAND LINE TITLE SCREEN -->
 <div id="save-status" role="status" hidden></div>
 <style>.voyCard,.six .voyLine{background:var(--fleck),#ffebbb;border:2px solid #985022;color:#502815;box-shadow:inset 0 -4px #e7b26b;padding:9px;font:600 13px/1.45 Arial,sans-serif;text-shadow:none}
@@ -930,11 +954,57 @@ body:has(#lab:not([hidden])) #toast-area{visibility:hidden}
    #detail .detailActions{flex-wrap:wrap}
   }
   </style>
-  <div id="main-menu" class="fixed inset-0 z-[35] flex items-center justify-center overflow-hidden px-4 py-5">
+  <style>
+#portDock{padding:10px;display:grid;gap:7px;background:#ffeab9;border:2px solid #915129;color:#542e21;font:600 12px/1.42 Arial,sans-serif;flex-shrink:0}
+#portDock h4{margin:0;color:#106661;font:bold 15px/1.35 monospace}
+#portDock .dockRow{display:flex;flex-wrap:wrap;gap:7px}
+#portDock button{padding:7px 10px;min-height:36px;font-size:12px;flex:1 1 auto;border:2px solid #733d23;color:#47261e}
+#portDock [role=status]{white-space:pre-line}
+#portDock progress{display:block;width:100%;accent-color:#19775d}
+#portDock [data-error]{color:#a12921}
+#portDock .patchNotes{border-left:4px solid #dc822f;padding:5px 8px;background:#fff6d8;white-space:pre-line}
+.transfer{width:100%;font:16px monospace;background:#fffbe1;color:#522e24;touch-action:auto!important}
+#shipLine{font-weight:bold;display:block;line-height:1.36;text-align:center;margin-top:9px;font-size:11px;color:#6b3919}
+#main-menu .voyage{max-width:calc(var(--real-w,100vw) - var(--safe-l) - var(--safe-r) - 24px)}
+#main-menu .voyage>.menu-panel,#menu-utility .menu-panel{overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y}
+#menu-utility,.voyage>.menu-panel,.bf-modal-box{max-width:calc(var(--real-w,100vw) - var(--safe-l) - var(--safe-r) - 22px)}
+#menu-utility{max-width:none}
+#modal-backdrop,#menu-utility{padding:calc(var(--safe-t) + 12px) calc(var(--safe-r) + 12px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 12px)!important;height:var(--real-h,100dvh)!important}
+#modal-backdrop .bf-modal-box,#menu-utility .menu-panel,.voyage>.menu-panel{max-height:calc(var(--real-h,100dvh) - var(--safe-t) - var(--safe-b) - 32px)!important}
+#modal-settings .modal-scroll>*{flex-shrink:0}
+#main-menu{height:var(--real-h,100dvh)!important}
+#modal-backdrop input:not([type=range]),#menu-utility input,#atelier input[type=text]{font-size:16px!important}
+html[data-input=keys] #joystick-zone{display:none!important}
+html[data-input=touch] .keyTag{display:none!important}
+html[data-input=keys] .keyTag{display:block}
+#strike,#skill-arc-container button,#joystick-zone,#joystick-zone *,#strike *,#skill-arc-container button *{touch-action:none!important}
+#rotateTip{display:none}
+@media(orientation:portrait){
+ #rotateTip{display:block;color:#fff3d1;background:#126269;border:2px solid #612d19;padding:4px 8px;font-size:12px}
+ #main-menu .voyage{display:flex;align-items:center;flex-direction:column;width:100%;gap:20px;max-height:100%}
+ #main-menu .title-art{align-self:center;width:min(65vw,340px);top:0}
+ #main-menu #menu-tagline{display:none}
+ #main-menu .menu-panel{min-height:0}
+}
+@media(max-height:440px){#shipLine{font-size:10px;margin-top:6px}.voyage>.menu-panel{padding:10px 13px!important}}
+@media(max-height:310px){#main-menu .title-art{display:none}#main-menu .voyage{display:block}}
+#atelier[open]{max-width:calc(var(--real-w,100vw) - var(--safe-l) - var(--safe-r) - 18px)!important;max-height:calc(var(--real-h,100dvh) - var(--safe-t) - var(--safe-b) - 18px)!important}
+#atelier #newName{font-size:16px!important}
+#atelier[open] header,#atelier[open] footer{flex-shrink:0}
+@media(max-height:330px){#atelier[open]{overflow:auto!important}#atelier[open] .tailorMain{min-height:190px}#atelier[open] footer{position:sticky;bottom:0;z-index:2}}
+#main-menu #shipLine{background:#ffe4a4;border-top:2px solid #dfa156;padding:3px}
+#portDock{background-image:var(--fleck)}
+#portDock button:disabled{opacity:.65;cursor:wait}
+#portDock button:focus-visible{outline:3px solid #147471}
+#portDock progress{height:12px}
+#portDock img{width:28px;height:28px;image-rendering:pixelated;border:2px solid #6e3a18;margin-right:8px;vertical-align:middle}
+#shipLine[data-update]{background:#b3e488!important}
+</style>
+<div id="main-menu" class="fixed inset-0 z-[35] flex items-center justify-center overflow-hidden px-4 py-5">
     <canvas id="springSky" aria-hidden="true"></canvas>
     <div class="voyage"><section class="title-art">
     <canvas id="springTitle" width="222" height="74" role="img" aria-label="Pixel Fruit Piece">Pixel Fruit Piece</canvas>
-    <p id="menu-tagline"></p></section>
+    <p id="menu-tagline"></p><div id="rotateTip"></div></section>
       <section class="menu-panel rounded-2xl p-4 sm:p-5 w-full max-w-md mx-auto">
         <div class="flex items-center justify-between mb-3">
           <div><div class="loghead text-cyan-200/70 font-bold">NHẬT KÝ THUYỀN TRƯỞNG</div><div id="menu-panel-title" class="text-white text-lg font-bold">Chọn hành trình</div></div>
@@ -957,20 +1027,19 @@ body:has(#lab:not([hidden])) #toast-area{visibility:hidden}
           <button onclick="openMenuUtility('account')" class="menu-secondary"><span><svg shape-rendering="crispEdges" viewBox="0 0 17 17" class="w-5 h-5" aria-hidden="true"><path fill="#512911" d="M3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM12 2h1v1h-1zM4 3h1v1h-1zM12 3h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM15 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1z"/><path fill="#fcb732" d="M3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1z"/><path fill="#ffbf78" d="M4 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1z"/><path fill="#e55233" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1z"/></svg></span><b id="accountLabel">Tài khoản</b></button>
           <button onclick="openMenuUtility('look')" class="menu-secondary"><span><svg shape-rendering="crispEdges" viewBox="0 0 17 17" class="w-5 h-5" aria-hidden="true"><path fill="#512911" d="M1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 13h1v1h-1zM4 14h1v1h-1zM5 2h1v1h-1zM5 14h1v1h-1zM6 2h1v1h-1zM6 14h1v1h-1zM7 1h1v1h-1zM7 15h1v1h-1zM8 1h1v1h-1zM8 15h1v1h-1zM9 1h1v1h-1zM9 15h1v1h-1zM10 2h1v1h-1zM10 14h1v1h-1zM11 2h1v1h-1zM11 14h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1zM13 3h1v1h-1zM13 4h1v1h-1zM13 12h1v1h-1zM13 13h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM15 7h1v1h-1zM15 8h1v1h-1zM15 9h1v1h-1z"/><path fill="#fcb732" d="M2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM4 4h1v1h-1zM4 12h1v1h-1zM5 3h1v1h-1zM5 13h1v1h-1zM6 3h1v1h-1zM6 13h1v1h-1zM7 2h1v1h-1zM7 14h1v1h-1zM8 2h1v1h-1zM8 14h1v1h-1zM9 2h1v1h-1zM9 14h1v1h-1zM10 3h1v1h-1zM10 13h1v1h-1zM11 3h1v1h-1zM11 13h1v1h-1zM12 4h1v1h-1zM12 12h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1z"/><path fill="#fff1b7" d="M3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM4 5h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM5 4h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM6 12h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM7 13h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM9 3h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 4h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 11h1v1h-1zM11 12h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1z"/><path fill="#e55233" d="M4 6h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1z"/><path fill="#bd6534" d="M5 10h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM7 10h1v1h-1z"/><path fill="#4ba7bb" d="M8 5h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM10 5h1v1h-1z"/><path fill="#72ab42" d="M10 9h1v1h-1zM11 8h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM12 9h1v1h-1z"/></svg></span><b id="lookLabel">Ngoại hình</b></button>
         </div>
-<div class="credits">PLAYER REMASTER &nbsp; • &nbsp; ADMIN FULL</div><i class="rivet"></i><i class="rivet second"></i>
+<div id="shipLine"></div><i class="rivet"></i><i class="rivet second"></i>
       </section>
     </div>
     <div id="menu-utility" class="hidden fixed inset-0 z-[60] items-center justify-center paper p-3" onclick="if(event.target===this)closeMenuUtility()">
       <div class="menu-panel w-full max-w-sm max-h-[88dvh] overflow-y-auto rounded-2xl p-4 text-left">
         <div class="flex items-center justify-between mb-3"><b id="menu-utility-title" class="text-amber-200">Tài khoản</b><button onclick="closeMenuUtility()" class="rounded-lg paper px-3 py-1"><svg shape-rendering="crispEdges" viewBox="0 0 17 17" class="w-4 h-4" aria-hidden="true"><path fill="#512911" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM8 11h1v1h-1zM12 9h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM4 9h1v1h-1zM7 12h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM15 11h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1z"/><path fill="#e55233" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1z"/></svg></button></div>
-        <section id="menu-account-panel">
+        <section id="menu-account-panel"><b style="color:#76441d;font-size:12px">Pixel Fruit Piece · v<span id="accountVersion"></span></b>
           <div class="flex items-center justify-between gap-2 mb-2"><b class="text-cyan-200 text-xs tracking-wider">TÀI KHOẢN</b><span id="account-state" class="text-[10px] text-amber-300">Chưa đăng nhập</span></div>
 <button class="bf-yellow-btn w-full py-2 mb-2" onclick="localVoyage()">Hành trình riêng • Từ cấp 1 / Tiếp tục</button>
           <input id="account-user" autocomplete="username" maxlength="18" placeholder="Tên tài khoản" class="w-full mb-2 rounded-lg paper border border-slate-600 px-3 py-2 text-sm text-white">
           <input id="account-pass" autocomplete="current-password" type="password" maxlength="32" placeholder="Mật khẩu" class="w-full rounded-lg paper border border-slate-600 px-3 py-2 text-sm text-white">
           <div class="grid grid-cols-2 gap-2 mt-2"><button onclick="loginAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-4 4l3 3m-6 0l3 3"/></svg> Đăng nhập</button><button onclick="registerAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg> Tạo tài khoản</button></div>
           <div id="account-message" class="text-[10px] text-slate-300 mt-2 leading-relaxed">Tài khoản demo lưu trên thiết bị này, chưa đồng bộ trực tuyến; đừng dùng mật khẩu quan trọng.</div>
-          <div class="text-[9px] text-slate-500 mt-3">Tài khoản mẫu <b>admin</b> / <b>PFPADMIN</b> (chỉ dùng để thử nghiệm).</div>
         </section>
         <section id="menu-look-panel" class="hidden">
           <div class="flex items-center justify-between mb-1"><b class="text-cyan-200 text-xs">NGOẠI HÌNH</b><span id="race-label" class="text-[10px] text-amber-300">Tộc: —</span></div>
@@ -1252,7 +1321,7 @@ body:has(#lab:not([hidden])) #toast-area{visibility:hidden}
         <h3 id="hdr-settings" class="text-xl font-bold text-white bf-stroke tracking-wide">Cài Đặt</h3>
         <button onclick="closeAllModals()" class="w-7 h-7 rounded paper border-2 border-black flex items-center justify-center text-white font-bold text-sm">X</button>
       </div>
-      <div class="p-3 modal-scroll flex flex-col gap-2 text-sm"><button class="bf-toggle-on py-2" id="controlsBtn" onclick="keyPanel()"></button><button id="saveBtn" class="bf-yellow-btn py-2" onclick="logbook('save')"></button>
+      <div class="p-3 modal-scroll flex flex-col gap-2 text-sm"><section id="portDock"></section><button class="bf-toggle-on py-2" id="controlsBtn" onclick="keyPanel()"></button><button id="saveBtn" class="bf-yellow-btn py-2" onclick="logbook('save')"></button>
         <details id="mobileLayout" class="voyCard"><summary></summary><div></div></details>
         <div class="bf-row px-3 py-2 flex items-center justify-between">
           <div>
@@ -1403,7 +1472,6 @@ body:has(#lab:not([hidden])) #toast-area{visibility:hidden}
       <div class="bf-modal-header px-4 py-2 flex items-center justify-between">
         <div class="w-6"></div>
         <h3 id="hdr-inv" class="text-lg font-bold text-white bf-stroke">Kho đồ</h3>
-        <button hidden type="button" id="testRefill" class="bf-yellow-btn" onclick="refillTestBag()">Bù đồ</button>
         <button onclick="closeAllModals()" class="w-7 h-7 rounded paper border-2 border-black text-white font-bold text-sm">X</button>
       </div>
 <nav id="packTabs"></nav><section id="pack"><div id="inv-grid"></div><aside id="detail"></aside></section>
@@ -1617,9 +1685,9 @@ const MUSIC_DATA = {"mus_meadow":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMA
  */
 
 // --- 0. ANTI-ZOOM & ANTI-TEXT-SELECTION GUARDS ---
-document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
-document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
-document.addEventListener('gestureend', e => e.preventDefault(), { passive: false });
+document.addEventListener('gesturestart', e => {if(!editing()&&e.target===canvas)e.preventDefault()}, { passive: false });
+document.addEventListener('gesturechange', e => {if(!editing()&&e.target===canvas)e.preventDefault()}, { passive: false });
+document.addEventListener('gestureend', e => {if(!editing()&&e.target===canvas)e.preventDefault()}, { passive: false });
 document.addEventListener('dblclick', e => {
   if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
 }, { passive: false });
@@ -2976,8 +3044,8 @@ function syncAudioUI() {
   };
   window.addEventListener('blur',()=>{releaseInputs();silence()});
   document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){gameLoop.playAt=null;releaseInputs();silence();if(gameStarted)writeSave()}
-   else{lastTime=lastFrameRender=0;gameLoop.fpsAt=0}
+   if(document.hidden){gameLoop.playAt=null;releaseInputs();silence();SoundFX.ctx?.suspend()?.catch(()=>{});if(gameStarted)writeSave()}
+   else{lastTime=lastFrameRender=0;gameLoop.fpsAt=0;if(SoundFX.ctx)SoundFX.init()}
   });
 })();
 
@@ -3475,14 +3543,19 @@ function saveNotice(message){
  if(line){line.textContent=message;line.hidden=false}
 }
 const storage={
- volatile:new Map(),
+ volatile:new Map(),previous:new Map(),
  getItem(k){
   if(this.volatile.has(k))return this.volatile.get(k);
   try{return window.localStorage.getItem(k)}
   catch(e){saveNotice('Không đọc được bộ nhớ. Tiến trình chỉ tồn tại trong phiên này.');return null}
  },
  setItem(k,v){
-  try{window.localStorage.setItem(k,v);this.volatile.delete(k)}
+  try{
+   const disk=window.localStorage.getItem(k);
+   if(this.previous.has(k)&&disk!==this.previous.get(k)){staleTab();return false}
+   if(!this.previous.has(k))this.previous.set(k,disk);
+   window.localStorage.setItem(k,v);this.volatile.delete(k);this.previous.delete(k)
+  }
   catch(e){this.volatile.set(k,v);saveNotice('Bộ nhớ bị chặn hoặc đã đầy. Tiến trình mới chỉ được giữ trong phiên này.')}
  }
 };
@@ -3533,18 +3606,110 @@ function staleTab(){
 window.addEventListener('storage',e=>{
  if(saveReady&&(e.key===activeSaveKey()||e.key===null)&&storage.getItem(activeSaveKey())!==lastStored)staleTab()
 });
+// Preserve the storage namespace. Each backup type has a single bounded slot.
+let stagingImport=false,departing=false;
+function checkpoint(key,raw){
+ try{localStorage.setItem(key,raw);return localStorage.getItem(key)===raw}
+ catch{return false}
+}
+function backupOrStop(key,raw){
+ if(!checkpoint(key,raw))throw Error('backup')
+}
+// Run only on a fresh parsed copy. loadTimers and restoreAdventure still need the
+// original version to interpret the old cooldowns. Only restoreWorld stamps v7.
+function migrateFields(p){
+ const steps={
+  3(){for(const k of ['metrics','awards','haki','hulls','spots','missions'])p[k]??={};p.pity??=0},
+  4(){for(const k of ['mods','misses','doneHunts','tips'])p[k]??={};p.watch??=0},
+  5(){p.revision??=0;p.skillTimers??={}},
+  6(){
+   if(p.inventoryVersion!==3)return;
+   const acc=id=>p.pack[id]?.type==='acc';
+   if(!acc(p.worn))p.worn=p.bar.find(acc)||null;
+   p.bar=p.bar.filter(id=>!acc(id));
+   if(acc(p.hand))p.hand=p.bar[0]||null
+  }
+ };
+ for(let v=p.version??3;v<VERSION;v++)steps[v]();
+ return p
+}
+function applyImport(p){
+ const key=activeSaveKey(),old=saveReady?JSON.stringify(snapshot()):lastStored;
+ if(!validSave(p,true))return false;
+ if(conflict||storage.getItem(key)!==lastStored||storage.volatile.has(key))return false;
+ if(old&&!checkpoint(key+(saveReady?'_restore':'_damaged'),old))return false;
+ const disk=lastStored;
+ stagingImport=true;
+ try{
+  if(!loadSave(JSON.stringify(p)))throw Error();
+  applyRaceDefaults();
+  const data=snapshot();data.revision=revision+1;
+  if(!validSave(data,true)||localStorage.getItem(key)!==disk)throw Error();
+  const raw=JSON.stringify(data);
+  if(!checkpoint(key,raw))throw Error();
+  lastStored=raw;revision=data.revision;return true
+ }catch{
+  loadSave(old||null);return false
+ }finally{stagingImport=false}
+}
+function textSave(root,tools,offer,fail){
+ const area=tag('textarea','transfer');area.hidden=true;area.rows=5;area.spellcheck=false;
+ area.placeholder=vi('Dán JSON vào đây','Paste JSON here');
+ const go=btn(vi('Đọc văn bản','Read text'),()=>area.value.length>5000000?fail():offer(area.value));go.hidden=true;
+ tools.append(btn(vi('Chép / dán JSON','Copy / paste JSON'),()=>{
+  area.hidden=go.hidden=!area.hidden;
+  if(area.hidden)return;
+  area.value=saveReady?JSON.stringify({game:GAME,version:VERSION,date:new Date().toISOString(),data:snapshot()}):'';
+  area.focus();area.select()
+ }));
+ root.append(area,go)
+}
+// Local profiles are a convenience. Never put their verifier in the portable save.
+async function localVerifier(pw,stored){
+ const salt=stored?Uint8Array.from(atob(stored.salt),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},key,256);
+ return {salt:btoa(String.fromCharCode(...salt)),value:btoa(String.fromCharCode(...new Uint8Array(bits)))}
+}
+async function profileAccess(create){
+ if(profileAccess.pending||!pfpBooted)return;
+ profileAccess.pending=true;
+ try{
+  const u=el('account-user').value.trim().toLowerCase(),pw=el('account-pass').value;
+  const say=(v,e)=>setAccountMessage(vi(v,e));
+  if(!/^[a-z0-9_]{3,18}$/.test(u)||['admin','__proto__','constructor','prototype'].includes(u)||pw.length<(create?4:1))return say('Tên không hợp lệ hoặc mật khẩu quá ngắn.','Invalid name or password too short.');
+  const before=localStorage.getItem(ACCOUNT_INDEX_KEY),db=JSON.parse(before??'{}');
+  if(!isMap(db))throw Error();
+  const old=owns(db,u)?db[u]:null;
+  if(create&&(old!=null||['','_grand6','_player7'].some(ext=>localStorage.getItem('pfp_account_save_'+u+ext)!=null)))return say('Tên này đã có dữ liệu.','This profile already exists.');
+  if(!create&&(!old||(typeof old==='string'?old!==pw:(await localVerifier(pw,old)).value!==old.value)))return say('Sai tên hoặc mật khẩu cục bộ.','Invalid local account.');
+  if(create||typeof old==='string'&&crypto.subtle){
+   db[u]=await localVerifier(pw);
+   if(localStorage.getItem(ACCOUNT_INDEX_KEY)!==before||!checkpoint(ACCOUNT_INDEX_KEY,JSON.stringify(db)))throw Error()
+  }
+  if(gameStarted||el('menu-utility').classList.contains('hidden'))return;
+  el('account-pass').value='';currentAccount=u;
+  const ok=loadSave();updateAccountUI();applyStaticLocalization();refreshHUD();
+  if(!ok)return say('Bản lưu lỗi. Vào Cài đặt để phục hồi.','Invalid save. Restore in Settings.');
+  state.accountName=u;applyRaceDefaults();
+  if((create||!lastStored||!JSON.parse(lastStored).race)&&!writeSave())throw Error();
+  setAccountMessage(vi('Đang dùng hồ sơ trên máy • ','Local profile • ')+u+' · '+raceName(state.race),true)
+ }catch{setAccountMessage(vi('Không thể mở hoặc lưu tài khoản. Kiểm tra bộ nhớ và HTTPS.','Cannot access account. Check storage and HTTPS.'))}
+ finally{profileAccess.pending=false}
+}
+
 function loadSave(input=null) {
   if(input&&saveReady&&(conflict||storage.getItem(activeSaveKey())!==lastStored))return staleTab();
   saveReady=false;
   try {
-    const key=activeSaveKey(),disk=storage.getItem(key),raw=input||disk||storage.getItem(legacySaveKey()+"_grand6")||storage.getItem(legacySaveKey());
+    const key=activeSaveKey(),disk=storage.getItem(key),raw=input??disk??storage.getItem(legacySaveKey()+"_grand6")??storage.getItem(legacySaveKey());let migrated=false;
     
     lastStored=disk;conflict=false;revision=0;
     try{revision=clean(JSON.parse(disk)?.revision,0,1e12)}catch{}
     state=JSON.parse(JSON.stringify(DEFAULT_STATE));activeQuest=null;
-    if (raw) {
+    if (raw!=null) {
       let p=JSON.parse(raw,safeKey);
-      if(!validSave(p,false))throw Error('data');
+      if(!validSave(p,false)||p.version==null&&(!isMap(p.stats)||!isMap(p.settings)||!intIn(p.exp)))throw Error('data');
       if(p.version>=5&&!validSave(p,true))throw Error('save v5/6');
       if(p.version===4&&!validSave(p,true)){
        if(!storage.getItem(key+'_damaged'))storage.setItem(key+'_damaged',raw);
@@ -3554,8 +3719,9 @@ function loadSave(input=null) {
        const malformed=Object.values(p.pack).some(i=>!i||!isMap(i)||!['held','fruit','acc','mat','gun','sword','melee'].includes(i.type)||i.type!=='mat'&&!owns(catalog[i.type],i.key)||i.type==='mat'&&!intIn(i.n,1));
        if(malformed)throw Error('inventory')
       }
-      if(p.version===4&&!storage.getItem(key+'_before_pirate'))storage.setItem(key+'_before_pirate',raw);
-      if(p.version!==VERSION&&!storage.getItem(key+'_before_grand'))storage.setItem(key+'_before_grand',raw);
+      if(p.version!==VERSION){
+       backupOrStop(key+'_migration',raw);migrateFields(p);migrated=true
+      }
       const base=state;
       state = {
         ...base,
@@ -3571,38 +3737,30 @@ function loadSave(input=null) {
         settings: { ...base.settings,lang:p.lang||base.settings.lang, ...(p.settings || {}) },
         character: { ...base.character, ...(p.character || {}) }
       };
-      if(p.inventoryVersion===3&&!p.overhaul&&!storage.getItem(key+'_before_overhaul'))storage.setItem(key+'_before_overhaul',raw);
       sanitizeSave();
-      if(state.inventoryVersion!==3&&!storage.getItem(key+'_pre3'))storage.setItem(key+'_pre3',raw);
     }
     installInventory();
-    if(isTestCaptain()){
-
-     if(disk&&!storage.getItem(key+'_preKit'))storage.setItem(key+'_preKit',disk);
-     syncTestCaptain(!raw)
-    }
     recalcVitals();restoreWorld();
     loadCaptain(!!raw);
     refreshHotbarAndSkills();saveReady=true;
-    if(!isTestCaptain()){if(input||!disk||!revision)writeSave()}
-    else if(!disk||input||!revision||testKitChanged(JSON.parse(disk)))writeSave();
+    if(input||!disk||!revision||migrated)writeSave();
     return true
   }catch(err){
-    console.warn('Save unavailable',err.message);
+    console.warn('Save unavailable',err.message);if(err.message==='backup')saveNotice('Không thể sao lưu. Đã khóa ghi.');
     state=JSON.parse(JSON.stringify(DEFAULT_STATE));activeQuest=null;installInventory();recalcVitals();restoreWorld();loadCaptain(false);
-    saveNotice(vi('Bản lưu lỗi. Đã khóa ghi. Hãy nhập bản sao trong Cài đặt.','Save invalid. Writes locked. Import a backup in Settings.'));return false
+    if(err.message!=='backup')saveNotice(vi('Bản lưu lỗi. Đã khóa ghi. Hãy nhập bản sao trong Cài đặt.','Save invalid. Writes locked. Import a backup in Settings.'));return false
   }
 }
 let awarding=0;
 function writeSave(){
- if(awarding||conflict)return false;
+ if(awarding||conflict||stagingImport||departing||pfpTrial&&!pfpBooted)return false;
  if(!saveReady||!state.pack||state.inventoryVersion!==3)return false;
  const data=snapshot();
  if(!validSave(data,true)||data.roster.some(a=>!Number.isFinite(a.hp+a.x+a.y))||!Number.isFinite(player.hp+player.en+player.x+player.y)){saveNotice(vi('Dữ liệu bất thường, tạm dừng lưu.','Invalid progress. Saving paused.'));return false}
  const key=activeSaveKey();
  if(storage.getItem(key)!==lastStored)return staleTab();
  data.revision=++revision;
- const raw=JSON.stringify(data);storage.setItem(key,raw);lastStored=raw;
+ const raw=JSON.stringify(data);if(storage.setItem(key,raw)===false)return false;lastStored=raw;
  return !storage.volatile.has(key)
 }
 
@@ -6058,6 +6216,7 @@ function controlSettings(){
  body.append(btn(vi('Khôi phục bố cục','Reset layout'),()=>{delete state.settings.controls;controlSettings();writeSave()}))
 }
 function syncSettingsUI() {
+ Dock.paint();
  controlSettings();
  labelKeys();
   const sh=document.getElementById('set-shake');sh.className=(state.settings.shake?'bf-toggle-on':'bf-toggle-off')+' px-3 py-1 text-xs';
@@ -6198,7 +6357,7 @@ function lookOf(v={},legacy=false){
 function lookKey(o){return [o.cut,o.eye,o.mark,o.mouth,o.top,o.coat,o.leg,o.shoes,o.straw,o.iris,o.boot,o.trim,o.wave].join('.')}
 function loadCaptain(existing){
  const s=state,legacy=existing&&!s.playerVersion;
- s.created=s.created===true||legacy||isTestCaptain();
+ s.created=s.created===true||legacy;
  s.character=lookOf(s.character,legacy);
  s.nick=safeNick(s.nick)||'Thuyền trưởng';
  s.playerVersion=1;s.refunded=s.refunded===true;
@@ -6212,8 +6371,8 @@ function loadCaptain(existing){
  s.challenge=trialKeys.includes(s.challenge)&&s.level>=350?s.challenge:null;
  if(!isMap(s.goal)||!['master','mat','badge','loot','quest'].includes(s.goal.type)||typeof s.goal.key!=='string'||!intIn(s.goal.n,0,1e6))s.goal=null;
  s.combatLock=bounded(s.combatLock,0,8);
- if(legacy||isTestCaptain()){s.tips.skip=true;s.tips.gift=true}
- if(!isTestCaptain())s.accountName=currentAccount?.startsWith('@')?'':currentAccount;
+ if(legacy){s.tips.skip=true;s.tips.gift=true}
+ s.accountName=currentAccount?.startsWith('@')?'':currentAccount;
  baseline={...s.metrics,level:s.level,time:s.watch,awards:Object.keys(s.awards).length};
  sessionXP=sessionMaster=0;chainRecord={};nextTip=0;pickups.clear();
  if(s.exp>=expNeeded(s.level)&&s.level<400){
@@ -6243,7 +6402,7 @@ function safeForBuild(){
 const spent=v=>statNames.reduce((n,k)=>n+v[k]-1,0);
 function applyStats(v){
  const old=spent(state.stats),balance=old+state.statPoints-spent(v);
- if(isTestCaptain())return alert('ADMIN luôn có đủ điểm. Dùng tài khoản thường để thử tẩy điểm.');
+
  if(!safeForBuild())return alert('Lên bờ, rời giao tranh ít nhất 8 giây rồi thử lại.');
  if(balance<0||!statNames.every(k=>intIn(v[k],1,400)))return alert('Chưa đủ điểm cho bộ này.');
  if(statNames.every(k=>v[k]===state.stats[k]))return;
@@ -6514,12 +6673,6 @@ let inspected=null;
 let filterGrade='',sortGrade=0;
 let invQuery='';
 function renderInvTab(tab='all',keep=false){
- const refill=el('testRefill');refill.hidden=!isTestCaptain();
- if(isTestCaptain()){
-  refill.textContent=vi('Bù đồ','Restock');
-  refill.title=vi('Bổ sung trái, đồ +5, nguyên liệu, cá, bản đồ và Beli','Restock fruits, +5 gear, materials, fish, maps and Beli');
-  refill.disabled=!saveReady||conflict||!!eating
- }
  const grid=el('inv-grid'),y=keep?grid.scrollTop:0;window.currentInvTab=tab;
  const tabs=el('packTabs');tabs.replaceChildren();
  const search=tag('input','packSearch');search.type='search';search.placeholder=vi('Tìm đồ…','Search…');search.value=invQuery;search.ariaLabel=search.placeholder;
@@ -9507,7 +9660,7 @@ window.addEventListener('keydown',e=>{
  fn[k]?.()
 });
 function editing(){return /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||document.activeElement?.isContentEditable}
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('contextmenu',e=>{if(gameStarted&&!inMenu())e.preventDefault()});
 canvas.addEventListener('wheel',e=>{
  if(!gameStarted||inMenu()||editing()||!state.settings.wheel||!e.deltaY||state.bar.length<2)return;
  e.preventDefault();const now=performance.now();if(now-lastWheel<110)return;lastWheel=now;
@@ -9647,7 +9800,11 @@ function releaseInputs(){
  strikePointer=null;if(action?.name==='basic'&&!action.hit)action=null;resetJoy();cancelGestures();camPointerId=null;camDragged=false;
  for(const k in keys)keys[k]=false
 }
-window.addEventListener('orientationchange',releaseInputs);
+function orientationReset(){releaseInputs();scheduleCanvasResize();if(gameStarted&&!conflict)writeSave()}
+if(screen.orientation?.addEventListener)screen.orientation.addEventListener('change',orientationReset);
+else window.addEventListener('orientationchange',orientationReset);
+window.addEventListener('touchcancel',()=>{if(joy.active||aiming||strikePointer!=null||camPointerId!=null)releaseInputs()},{passive:true});
+document.addEventListener('freeze',()=>{releaseInputs();if(gameStarted)writeSave()});
 window.addEventListener('pagehide',()=>{releaseInputs();if(gameStarted&&!document.hidden)writeSave()});
 joyZone.addEventListener('lostpointercapture',resetJoy);
 canvas.addEventListener('lostpointercapture',e=>{finishGesture(e.pointerId,true);if(camPointerId===e.pointerId)camPointerId=null});
@@ -9706,7 +9863,6 @@ let currentAccount = '';
 const ACCOUNT_INDEX_KEY = 'pfp_local_accounts_v1';
 function legacySaveKey(){ return currentAccount==='@legacy'?'pfp_v8_organic_save':currentAccount ? 'pfp_account_save_' + currentAccount.toLowerCase() : 'pfp_v8_organic_save'; }
 function activeSaveKey(){return legacySaveKey()+'_player7'}
-function accountIndex(){ try{return JSON.parse(storage.getItem(ACCOUNT_INDEX_KEY)||'{}')}catch(e){return {}} }
 function setAccountMessage(msg, good=false){ const el=document.getElementById('account-message'); if(el) el.textContent=msg; if(el) el.style.color=good?'#86efac':'#fca5a5'; }
 function raceRoll(){ const r=Math.random()*100; return r<40?'human':r<65?'fish':r<85?'angel':'mink'; }
 function raceName(r){ if(state.settings.lang==='en')return ({human:'Human',fish:'Fish-Man',angel:'Angel',mink:'Mink'})[r]||'Human';return ({human:'Người',fish:'Người cá',angel:'Thiên thần',mink:'Mink'})[r]||'Người'; }
@@ -9732,125 +9888,14 @@ function updateAccountUI(){
   const rl=document.getElementById('race-label'); if(rl) rl.textContent=vi('Tộc: ','Race • ')+(currentAccount?raceName(state.race):'—');
   const rp=document.getElementById('race-perk'); if(rp) rp.textContent=(!currentAccount?'Tộc được chọn ngẫu nhiên khi tạo tài khoản.':racePerkText(state.race));
   updateRaceHUD();
-  el('testRefill').hidden=!isTestCaptain();
   updateMainMenuLanguage();
 
   const play=document.getElementById('menu-play'); if(play) {play.disabled=!currentAccount;play.style.opacity=currentAccount?'1':'.45';play.title=currentAccount?'':'Đăng nhập trước khi chơi';}
 }
 
-// Local playtest account. The active slot, never an imported name, controls access.
-function isTestCaptain(){return currentAccount==='admin'}
-function stockTestBag(){
- if(!isTestCaptain())return;
- const s=state;
- s.awards??={};for(const badge of badges)s.awards[badge.id]=2;
- for(const [type,defs] of Object.entries(catalog)){
-  if(type==='held'||type==='fruit')continue;
-  for(const key of Object.keys(defs)){
-   const id=grant(type,key),item=s.pack[id];
-   if(canTemper(item))item.plus=5
-  }
- }
- const fruitKeys=new Set(Object.values(s.pack).filter(i=>i.type==='held').map(i=>i.key));
- for(const key of Object.keys(catalog.fruit))if(!fruitKeys.has(key)){
-  const at=worldFruits.findIndex(o=>!o.wild&&o.fruitId===key);
-  const recovered=at<0?null:worldFruits.splice(at,1)[0];
-  grant('held',key,recovered?.id)
- }
- for(const key of Object.keys(prices)){
-  const minimum=key===CHART?99:kFish(key)?999:99999;
-  const missing=minimum-(s.pack['mat:'+key]?.n||0);
-  if(missing>0)grant('mat',key,null,missing)
- }
- for(const type of Object.keys(DEFAULT_STATE.mastery)){
-  s.mastery[type]=300;s.masteryExp[type]=0;
-  for(const key of Object.keys(catalog[type])){
-   const id=type+':'+key;
-   s.itemMastery[id]=300;s.itemMasteryExp[id]=0
-  }
- }
- s.rod=true;
- s.beli=Math.max(s.beli,999999999)
-}
-function testKitChanged(old){
- // Do not steal the save from an open tab merely by looking at the same character.
- const fields=['awards','accountName','race','level','exp','beli','bounty','statPoints','stats','abilities','rod','haki','mastery','masteryExp','itemMastery','itemMasteryExp','unlockedBoats','mods','hulls'];
- if(fields.some(k=>JSON.stringify(old[k])!==JSON.stringify(state[k])))return true;
- if(!old.pack||Object.keys(old.pack).length!==Object.keys(state.pack).length)return true;
- return Object.values(state.pack).some(i=>{
-  const item=old.pack[i.id];
-  return !item||item.key!==i.key||item.n!==i.n||item.plus!==i.plus
- })
-}
-function syncTestCaptain(fresh){
- if(!isTestCaptain())return;
- const s=state;
- const refill=s.stats.defense<400;
- s.accountName='admin';s.race??='human';
- s.level=400;s.exp=0;s.statPoints=0;
- s.bounty=Math.max(s.bounty,999999999);
- for(const k of Object.keys(DEFAULT_STATE.stats))s.stats[k]=400;
- for(const k of Object.keys(DEFAULT_STATE.abilities))s.abilities[k]=true;
- s.haki??={};
- for(const k of ['buso','ken','crown'])s.haki[k]=9900;
- stockTestBag();
- // Only seed the hotbar once. Keep saved powers, equipment, item locks and order.
- if(fresh){
-  const key=owns(catalog.fruit,'rubber')?'rubber':Object.keys(catalog.fruit)[0];
-  if(key){s.power=grant('fruit',key);pin(s.power);s.hand=s.power}
-  for(const id of ['sword:reef','gun:harpoon'])if(s.pack[id])pin(id)
- }
- if(refill&&s.vitals){delete s.vitals.hp;delete s.vitals.en}
- s.unlockedBoats=Object.keys(BOAT_TYPES);
- s.hulls??={};
- for(const k of s.unlockedBoats){
-  const before=shipStat(k,0);
-  s.mods[k]=shipRanks(k).map(()=>3);
-  const max=shipStat(k,0);
-  const restore=hp=>hp==null?max:hp===0?0:Math.min(max,hp+max-before);
-  s.hulls[k]=restore(s.hulls[k]);
-  if(player.activeBoat?.type===k){
-   player.activeBoat.hp=s.hulls[k]=restore(player.activeBoat.hp);
-   player.activeBoat.maxHp=max
-  }
- }
-}
-function refillTestBag(){
- if(!isTestCaptain()||!saveReady||conflict||eating||el('modal-inventory').classList.contains('hidden'))return;
- if(storage.getItem(activeSaveKey())!==lastStored)return staleTab();
- stockTestBag();syncOwned();commitGear();
- renderInvTab(window.currentInvTab||'all',true);
- const b=el('testRefill');
- if(!conflict&&b){
-  b.textContent=vi('Đã bù ✓','Done ✓');
-  clearTimeout(refillTestBag.timer);
-  refillTestBag.timer=setTimeout(()=>{b.textContent=vi('Bù đồ','Restock')},1200)
- }
-}
-function localVoyage(){currentAccount='@local';storage.setItem('pfp_v3_local','1');loadSave();applyRaceDefaults();writeSave();updateAccountUI();applyStaticLocalization();closeMenuUtility()}
-function loginAccount(){
- const u=(document.getElementById('account-user').value||'').trim().toLowerCase(); const pw=document.getElementById('account-pass').value||'';
- if(!/^[a-z0-9_]{3,18}$/.test(u)||!pw){setAccountMessage(vi('Tên tài khoản 3–18 ký tự (a-z, 0-9, _), nhập mật khẩu.','Use 3–18 letters, digits or underscores and a password.'));return;}
- const db=accountIndex(); if(u==='admin'&&pw==='PFPADMIN'){
-  currentAccount='admin';
-  const ok=loadSave();
-  updateAccountUI();applyStaticLocalization();labelKeys();refreshHUD();
-  el('account-pass').value='';
-  if(!ok){setAccountMessage(vi('Bản lưu admin bị lỗi. Đã khóa ghi. Hãy nhập bản sao trong Cài đặt.','Invalid test save. Import a backup in Settings.'),false);return}
-  const n=Object.keys(catalog.fruit).length;
-  setAccountMessage(vi('Admin • Cấp 400 · '+n+' trái · Trang bị +5 · Haki 100. Đóng cửa sổ rồi bấm Chơi ngay.','Admin • Lv 400 · '+n+' fruits · Gear +5 · Haki 100. Close and press Play.'),true);
-  return;
- }
- if(u==='admin'||!db[u]||db[u]!==pw){setAccountMessage(vi('Sai tài khoản/mật khẩu hoặc tài khoản chưa tồn tại.','Invalid account or password.'));return;}
- currentAccount=u;loadSave();state.accountName=u;applyRaceDefaults();writeSave();updateAccountUI();refreshHUD();setAccountMessage(vi('Đăng nhập thành công! Tộc của bạn: ','Signed in! Your race is ')+raceName(state.race)+'.',true);
-}
-function registerAccount(){
- const u=(document.getElementById('account-user').value||'').trim().toLowerCase(); const pw=document.getElementById('account-pass').value||'';
- if(!/^[a-z0-9_]{3,18}$/.test(u)||pw.length<4){setAccountMessage(vi('Tên 3–18 ký tự (a-z, 0-9, _), mật khẩu tối thiểu 4 ký tự.','Name 3–18 characters, password at least 4 characters.'));return;}
- if(u==='admin'){setAccountMessage(vi('Tên admin dành riêng cho tài khoản test.','Reserved test account name.'));return;}
- const db=accountIndex();if(db[u]){setAccountMessage(vi('Tên tài khoản đã tồn tại trên thiết bị này.','Name already used on this device.'));return;}
- db[u]=pw;storage.setItem(ACCOUNT_INDEX_KEY,JSON.stringify(db));currentAccount=u;loadSave();state.accountName=u;state.race=raceRoll();writeSave();updateAccountUI();refreshHUD();setAccountMessage(vi('Tạo tài khoản thành công! Bạn nhận tộc ngẫu nhiên: ','Account created! Your race is ')+raceName(state.race)+vi('. Không thể đổi tộc trong bản này.','. This race is permanent.'),true);
-}
+function localVoyage(){if(profileAccess.pending)return;currentAccount='@local';storage.setItem('pfp_v3_local','1');loadSave();applyRaceDefaults();writeSave();updateAccountUI();applyStaticLocalization();closeMenuUtility()}
+function loginAccount(){return profileAccess(false)}
+function registerAccount(){return profileAccess(true)}
 const GAME_REDEEM_CODES = {
   GRANDLINE26: { exp: 4200, beli: 180000, label: 'Grand Line Pack' },
   PFPBOOST: { exp: 8500, beli: 320000, label: 'Captain Boost' }
@@ -9863,7 +9908,7 @@ function redeemGameCode(){
   if(!code){say(vi('Nhập mã trước đã.','Enter a code first.'));return;}
   state.redeemedCodes ||= [];
   if(state.redeemedCodes.includes(code)){say(vi('Mã này đã được dùng trên tài khoản.','Code already used.'));return;}
-  const reward=GAME_REDEEM_CODES[code];
+  const reward=owns(GAME_REDEEM_CODES,code)?GAME_REDEEM_CODES[code]:null;
   if(!reward){say(vi('Mã không hợp lệ hoặc đã hết hạn.','Invalid or expired code.'));return;}
   state.redeemedCodes.push(code);
   const actualExp=xpGain(reward.exp), actualBeli=Math.round(reward.beli*1.22);
@@ -9877,9 +9922,10 @@ function redeemGameCode(){
 
 
 
-function enterGame() {
+function enterGame(resuming=false) {
+  if(!pfpBooted||departing||profileAccess.pending)return;Dock.lock();
   if(!currentAccount){setAccountMessage('Đăng nhập hoặc tạo tài khoản trước khi chơi.');return;}
-  unlockAudio();SoundFX.uiOpen();
+  if(!resuming){unlockAudio();SoundFX.uiOpen()}
   if(gameStarted)return;
   if(!state.created&&saveReady)return studio(true);
   gameStarted=true;applyStaticLocalization();player.jumpsLeft=(state.abilities.geppo?5:1)+(state.race==='angel'?1:0);
@@ -9976,10 +10022,10 @@ function updateMainMenuLanguage() {
   const vi = state.settings.lang === 'vi';
   const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   set('accountLabel',vi?'Tài khoản':'Account'); set('lookLabel',vi?'Ngoại hình':'Appearance');
-  set('menu-tagline','GRAND LINE  •  COMBAT & EXPLORATION REMASTER');
+  Dock.label();
   set('menu-panel-title', vi ? 'Chọn hành trình' : 'Choose your voyage');
   set('menu-play-label', vi ? 'CHƠI NGAY' : 'PLAY NOW');
-  set('menu-play-sub', isTestCaptain()? 'ADMIN  •  LV 400  •  FULL +5' : vi ? 'TIẾP TỤC HÀNH TRÌNH' : 'CONTINUE YOUR ADVENTURE');
+  set('menu-play-sub', vi ? 'TIẾP TỤC HÀNH TRÌNH' : 'CONTINUE YOUR ADVENTURE');
   set('menu-guide-label', vi ? 'Hướng dẫn' : 'How to Play');
   set('menu-world-label', vi ? 'Thế giới' : 'World Guide');
   set('menu-settings-label', vi ? 'Cài đặt' : 'Settings');
@@ -10503,13 +10549,13 @@ function trimNotices(){
 }
 
 // World save v7. Inventory v3 remains the sole source of equipment.
-const VERSION=7, GAME='Pixel Fruit Piece',isMap=o=>!!o&&typeof o==='object'&&!Array.isArray(o),
+const VERSION=RELEASE.saveSchema, GAME='Pixel Fruit Piece',isMap=o=>!!o&&typeof o==='object'&&!Array.isArray(o),
  intIn=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max,
  range=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b,clean=(n,a,b)=>Math.floor(bounded(n,a,b)),
  islandBy=id=>ISLANDS.find(o=>o.id===id),distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 let saveReady=false,bufferUntil=-1,fishRun=null,lab=null,worldDue=0,hakiGate={},lastToast=0;
 function safeKey(k,v){
- if(['__proto__','constructor','prototype'].includes(k)||typeof v==='number'&&!Number.isFinite(v))throw Error('invalid field');
+ if(k.includes('<')||typeof v==='string'&&v.includes('<')||['__proto__','constructor','prototype'].includes(k)||typeof v==='number'&&!Number.isFinite(v))throw Error('invalid field');
  return v
 }
 function validSave(p,strict){
@@ -11234,24 +11280,20 @@ function savePanel(root){
  const fail=()=>{preview.replaceChildren(tag('p','',vi('Bản lưu không hợp lệ hoặc không được hỗ trợ. Chưa thay đổi dữ liệu.','Invalid or unsupported save. No changes made.')));SoundFX.uiError()};
  function offer(raw,backup=false){
   try{
-   const doc=JSON.parse(raw,safeKey);
+   if(raw.length>5000000)return fail();const doc=JSON.parse(raw,safeKey);
    const legacy=doc.inventoryVersion===3&&!doc.version&&doc.overhaul===1;
-   if(!backup&&legacy&&('game' in doc||'data' in doc))return fail();
+   if(doc.stockFruits!=null&&!Array.isArray(doc.stockFruits))return fail();if(!backup&&legacy&&('game' in doc||'data' in doc))return fail();
    if(!backup&&!legacy&&(doc.game!==GAME||![3,4,5,6,7].includes(doc.version)||!isMap(doc.data)||doc.version!==(doc.data.version??3)||!Number.isFinite(Date.parse(doc.date))))return fail();
    const p=backup||legacy?doc:doc.data;if(!validSave(p,true))return fail();
-   if(!isTestCaptain()&&p.accountName==='admin'){
-    preview.replaceChildren(tag('p','',vi('Đây là bản admin. Hãy đăng nhập admin rồi nhập lại để giữ nguyên nhân vật thường.','Sign in as admin to import this test save separately.')));return
-   }
+   if(p.accountName==='admin')return fail();
    const fruit=Object.values(p.pack).find(i=>i.type==='fruit');
    preview.replaceChildren(tag('b','','Lv '+p.level+'  ·  '+p.beli+' Beli  ·  '+(fruit?itemName(fruit):vi('Chưa có trái','No fruit'))),
     tag('p','',(doc.date?new Date(doc.date).toLocaleString():vi('Bản cục bộ','Local save'))+' • '+vi('Thư đã giao ','Letters delivered ')+Object.values(p.routes||{}).filter(q=>q?.step===5).length+'/8 · '+(p.quest?.islandId||'—')));
    preview.append(btn(vi('Xác nhận ghi đè','Confirm overwrite'),()=>{
     if(!preview.isConnected||!confirm(vi('Thay tiến trình hiện tại bằng bản này?','Replace current progress?')))return;
     if(conflict||storage.getItem(activeSaveKey())!==lastStored)return staleTab();
-    const old=saveReady?JSON.stringify(snapshot()):null,key=activeSaveKey();
-    if(old)storage.setItem(key+'_restore',old);
-    if(!loadSave(JSON.stringify(p))){if(old)loadSave(old);return fail()}
-    applyRaceDefaults();closeAllModals();applyStaticLocalization();syncSettingsUI();setLockPov(state.settings.lockPov,true);resizeCanvas();refreshHUD();writeSave();if(!conflict&&!storage.volatile.has(activeSaveKey()))el('save-status').hidden=true;
+    if(!applyImport(p)){preview.replaceChildren(tag('p','',vi('Không nhập được. Kiểm tra dung lượng và bản sao lưu.','Import failed. Check storage and backup.')));return}
+    closeAllModals();applyStaticLocalization();syncSettingsUI();setLockPov(state.settings.lockPov,true);resizeCanvas();refreshHUD();if(!conflict&&!storage.volatile.has(activeSaveKey()))el('save-status').hidden=true;
     soundOne('confirmation_004','ui');toast(vi('Đã nhập bản lưu','Save imported'))
    },'bf-toggle-red'))
   }catch(err){fail()}
@@ -11260,15 +11302,16 @@ function savePanel(root){
  tools.append(btn(vi('Xuất JSON','Export JSON'),()=>{
   const data=JSON.parse(JSON.stringify(snapshot()));if(!saveReady||!validSave(data,true))return fail();
   const blob=new Blob([JSON.stringify({game:GAME,version:VERSION,date:new Date().toISOString(),data})],{type:'application/json'}),a=tag('a');
-  a.download=(isTestCaptain()?'PixelFruitPiece-Admin-Lv':'PixelFruitPiece-Lv')+state.level+'.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
-  soundOne('bookFlip2','ui');toast(vi('Đã xuất bản lưu','Save exported'))
+  a.download='PixelFruitPiece-Lv'+state.level+'.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  soundOne('bookFlip2','ui');preview.replaceChildren(tag('p','',vi('Đã yêu cầu tải JSON. Hãy kiểm tra tệp trên máy.','Download requested. Check your files.')))
  }),btn(vi('Nhập JSON','Import JSON'),()=>{input.value='';input.click()}),input);
- for(const [suffix,v,en] of [['_grand6','Visual Polish','Visual Polish'],['_before_grand','Trước Grand Line','Before Grand Line'],['_before_pirate','Trước bản Hải tặc','Before Pirate update'],['_restore','Trước lần nhập','Before import'],['_before_world','Trước nâng cấp','Before update']]){
+ for(const [suffix,v,en] of [['_update','Trước cập nhật','Before update'],['_migration','Trước chuyển dữ liệu','Before migration'],['_grand6','Visual Polish','Visual Polish'],['_before_grand','Trước Grand Line','Before Grand Line'],['_before_pirate','Trước bản Hải tặc','Before Pirate update'],['_restore','Trước lần nhập','Before import'],['_before_world','Trước nâng cấp','Before update']]){
   const raw=storage.getItem(activeSaveKey()+suffix)||storage.getItem(legacySaveKey()+suffix);if(raw)tools.append(btn(vi(v,en),()=>offer(raw,true)))
  }
- root.append(tag('h3','','Lv '+state.level+' · '+state.beli+' Beli · v7'),tools,preview,
+ root.append(tag('h3','','Lv '+state.level+' · '+state.beli+' Beli · Save '+VERSION),tools,preview,
  tag('p','',vi('Lưu trên trình duyệt này. Xuất JSON trước khi chuyển thiết bị hoặc đổi tên file game.','Stored in this browser. Export JSON before changing devices or renaming the game.')),
  btn(vi('Chớp giông','Lightning')+' • '+(state.settings.flash?vi('Bật','On'):vi('Tắt','Off')),()=>{state.settings.flash=!state.settings.flash;writeSave();logbook('save')}))
+ textSave(root,tools,offer,fail);
 }
 
 // Pirate Adventure. The inventory owns all spendable items, including sealed charts.
@@ -11666,7 +11709,7 @@ function gameLoop(now) {
    if(gameLoop.playAt!=null)countUp('activeMs',Math.max(0,Math.round(now-gameLoop.playAt)));
    gameLoop.playAt=now
   }
-  if(document.hidden)return;
+  if(document.hidden||departing||!pfpBooted)return;
   previewTick(now);
   if(!gameStarted){gameLoop.title?.(now);return}
   gameLoop.title=null;
@@ -11703,8 +11746,238 @@ function gameLoop(now) {
 
 
 
+const fileLabel='HTML • Offline';
+const types={'index.html':/text\/html/i,'manifest.webmanifest':/(manifest\+json|application\/json|octet-stream)/i,'sw.js':/javascript/i,
+ ...Object.fromEntries(['favicon','icon-192','icon-512','icon-maskable','apple-touch-icon'].map(n=>[n+'.png',/image\/png/i]))};
+const releaseFiles=Object.keys(types);
+function checked(m){
+ const good=s=>typeof s==='string'&&s.trim().length>0&&s.length<=1500;
+ if(!m||!good(m.version)||!/^(0|[1-9]\d{0,7})(\.(0|[1-9]\d{0,7})){2}$/.test(m.version)||
+ !good(m.build)||!/^\d{8,16}$/.test(m.build)||!/^\d{4}-\d\d-\d\d$/.test(m.date)||!Number.isFinite(Date.parse(m.date))||
+ m.compatibility?.protocol!==1||m.compatibility.minSave!==3||!Number.isInteger(m.saveSchema)||m.saveSchema<7||
+ !['vi','en'].every(l=>['new','balance','fixes'].every(k=>good(m.notes?.[l]?.[k])))||
+ !Array.isArray(m.resources)||m.resources.length!==releaseFiles.length||
+ !releaseFiles.every(f=>m.resources.some(a=>a?.path===f&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&a.bytes<60000000)))throw Error('manifest');
+ return m
+}
+function newer(a,b){
+ const x=a.version.split('.'),y=b.version.split('.');
+ for(let i=0;i<3;i++)if(+x[i]!==+y[i])return +x[i]>+y[i]&&BigInt(a.build)>BigInt(b.build);
+ return false
+}
+async function readRelease(base,signal){
+ const r=await fetch(new URL('version.json?check='+Date.now(),base),{signal,cache:'no-store',redirect:'error'});
+ if(!r.ok||!r.headers.get('Content-Type')?.includes('json'))throw Error('manifest');
+ return checked(await r.json())
+}
+
+// Release controls share the existing Settings view. A download never navigates.
+const Dock=(()=>{
+ const web=(location.protocol==='https:'||location.protocol==='http:');
+ const sw=web&&navigator.serviceWorker,base=new URL('./',location.href);
+ const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||installed;
+ let resumePlay=false,installed=false,offline=false,available=null,staged='',working=false,checkedAt=0,expanded=false,message='',failed=false,progress=null,reg=null;
+ let input=matchMedia('(pointer:coarse)').matches?'touch':'keys';
+ const lang=(v,e)=>vi(v,e);
+ function mode(next){
+  if(next==='keys'&&joy.active)return;
+  if(input===next&&document.documentElement.dataset.input)return;
+  input=next;document.documentElement.dataset.input=next;label()
+ }
+ function label(){
+  const r=el('shipLine');if(!r)return;
+  r.textContent='v'+RELEASE.version+'  •  '+(web?(!navigator.onLine?lang('Mất mạng','Offline'):available?lang('Bản mới trong Cài đặt','Update in Settings')+' '+available.version:lang('Bản web','Web')):fileLabel);
+  if(available)r.dataset.update='';else delete r.dataset.update;
+  const hint=input==='touch'?lang('Dùng cần di chuyển • Giữ chiêu để ngắm','Move with joystick • Hold to aim'):lang('Di chuyển','Move')+' '+['up','left','down','right'].map(keyText).join('')+' • '+lang('Đánh bằng chuột trái','Left click to attack');
+  el('menu-tagline').textContent=hint;
+  el('rotateTip').textContent=lang('Xoay ngang để chơi thuận tiện hơn','Rotate for landscape controls');
+  el('controlsBtn').textContent=input==='touch'?lang('Phím khi dùng bàn phím','Keyboard bindings'):lang('Điều khiển PC & đổi phím','PC controls & bindings')
+ }
+ function desc(m){
+  const n=m.notes[state.settings.lang]||m.notes.vi;
+  return 'v'+m.version+' · '+m.date+'\n'+lang('Mới','New')+' — '+n.new+'\n'+lang('Cân bằng','Balance')+' — '+n.balance+'\n'+lang('Sửa lỗi','Fixes')+' — '+n.fixes
+ }
+ function full(){return document.fullscreenElement||document.webkitFullscreenElement}
+ async function lock(){
+  if((standalone()||full())&&navigator.maxTouchPoints&&screen.orientation?.lock)try{await screen.orientation.lock('landscape')}catch{}
+ }
+ async function toggleFull(){
+  try{
+   if(full())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   else {const d=document.documentElement;await (d.requestFullscreen||d.webkitRequestFullscreen).call(d);await lock()}
+  }catch{say(lang('Thiết bị đã từ chối toàn màn hình.','Fullscreen unavailable.'),true)}
+  paint()
+ }
+ async function install(){
+  if(pfpPrompt){
+   const p=pfpPrompt;pfpPrompt=null;
+   try{await p.prompt();await p.userChoice;return}catch{}
+  }
+  const ios=/iPhone|iPad|iPod/.test(navigator.platform)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  say(ios?lang('Mở trong Safari → Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.','In Safari use Share → Add to Home Screen → Open as Web App if shown → Add.'):
+  lang('Vào menu Chrome hoặc Edge → Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Nếu không có, lưu dấu trang hoặc mở bằng Chrome.','Chrome or Edge menu → Install app or Add to Home screen. Otherwise bookmark or try Chrome.'))
+ }
+ function paint(){
+  label();
+  const d=el('portDock');if(!d)return;
+  const row=()=>tag('div','dockRow'),a=row(),b=row(),h=tag('h4','','Pixel Fruit Piece · '+RELEASE.version);
+  if(web){const logo=tag('img');logo.src='./favicon.png';logo.alt='';h.prepend(logo)}
+  const msg=tag('div','',message);msg.setAttribute('role','status');if(failed)msg.dataset.error='';
+  d.replaceChildren(h,tag('span','','Build '+RELEASE.build+' · Save '+VERSION+(web?' · '+(!navigator.onLine?lang('Mất mạng · ','Disconnected · '):'')+(offline?lang('Đã lưu offline','Offline ready'):lang('Chưa xác nhận offline','Offline unverified')):' · '+fileLabel)),a);
+  const add=(r,t,f,c='bf-yellow-btn')=>{const x=button(t,f,c);x.disabled=working;r.append(x)};
+  if(web)add(a,lang('Kiểm tra cập nhật','Check updates'),()=>check(true),'bf-toggle-on');
+  add(a,lang('Nhật ký cập nhật','Release notes'),()=>{expanded=!expanded;paint()});
+  if(expanded)d.append(tag('div','patchNotes',desc(RELEASE)));
+  if(web&&!standalone())add(a,lang('Cài game','Install game'),install);
+  if((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))
+   add(a,full()?lang('Thoát toàn màn hình','Exit fullscreen'):lang('Toàn màn hình','Fullscreen'),toggleFull);
+  if(available){
+   d.append(tag('div','patchNotes','v'+RELEASE.version+' → '+desc(available)));
+   const ready=staged===available.build;
+   add(b,ready?lang('Cập nhật & Chơi','Update & Play'):lang('Tải trước','Download'),ready?activate:download,'bf-toggle-on');
+   add(b,lang('Để sau','Later'),()=>{available=null;say('')});d.append(b)
+  }
+  if(progress){const bar=tag('progress');bar.max=progress.total;bar.value=progress.done;d.append(bar)}
+  if(message)d.append(msg)
+ }
+ function say(t,error=false){message=t;failed=error;paint()}
+ function call(op,id=RELEASE.build,token){
+  return new Promise((resolve,reject)=>{
+   const w=sw?.controller||reg?.active;
+   if(!w)return reject(Error('worker'));
+   const chan=new MessageChannel(),timer=setTimeout(()=>{chan.port1.close();reject(Error('timeout'))},op==='stage'?120000:20000);
+   chan.port1.onmessage=({data})=>{
+    if(data.total){progress=data;say(lang('Đã kiểm tra ','Verified ')+data.done+'/'+data.total);return}
+    clearTimeout(timer);chan.port1.close();if(data.error)reject(Error(data.error));else resolve(data.value)
+   };
+   w.postMessage({op,id,token},[chan.port2])
+  })
+ }
+ async function worker(){
+  if(!sw)throw Error('worker');
+  reg=await sw.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  if(!reg.active)await new Promise((resolve,reject)=>{
+   const w=reg.installing||reg.waiting;
+   if(!w)return reg.active?resolve():reject(Error('worker'));
+   const t=setTimeout(()=>reject(Error('timeout')),90000);
+   const test=()=>{if(['activated','redundant'].includes(w.state)){clearTimeout(t);w.state==='activated'?resolve():reject(Error('worker'))}};
+   w.addEventListener('statechange',test);test()
+  });
+  const s=await call('status');offline=s.ready&&s.live===RELEASE.build;staged=s.staged||'';
+  if(offline)call('healthy').catch(()=>{});
+  if(s.ready&&s.live!==RELEASE.build)throw Error('different')
+ }
+ function report(err){
+  const messages={
+   tabs:lang('Đóng các tab và cửa sổ game khác rồi thử lại.','Close other game tabs and windows.'),
+   worker:lang('Chưa cài được bộ nhớ offline. Kiểm tra HTTPS, mạng và dung lượng.','Offline setup failed. Check HTTPS, connection and storage.'),
+   different:lang('Bản trong bộ nhớ khác bản đang chơi. Hãy xuất JSON rồi mở lại game.','Cached game differs. Export JSON and reopen.'),
+   manifest:lang('version.json thiếu hoặc sai. Hãy thử lại sau.','Missing or invalid version.json. Try later.'),
+   busy:lang('Hãy kết thúc giao dịch, về bờ, rời giao tranh 8 giây rồi mở lại Cài đặt.','Finish transactions, return to shore and leave combat for 8 seconds.'),
+   save:lang('Không ghi được save hoặc backup. Hãy xuất JSON và kiểm tra dung lượng.','Could not save or back up. Export JSON and check storage.'),
+   offline:lang('Đang offline. Cần mạng để kiểm tra phiên bản.','Reconnect to check updates.')
+  };
+  say(messages[err.message]||lang('Chưa xác minh đủ tài nguyên. Kiểm tra mạng, dung lượng hoặc chờ GitHub triển khai xong.','Could not verify files. Check network, storage or deployment.'),true)
+ }
+ async function check(manual=false){
+  if(!web||working||departing||!manual&&Date.now()-checkedAt<60000)return;
+  checkedAt=Date.now();working=true;progress=null;
+  say(lang('Đang kiểm tra phiên bản…','Checking release…'));
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),18000);
+  try{
+   if(!navigator.onLine)throw Error('offline');
+   const m=await readRelease(base,ac.signal);
+   if(!offline||manual)await worker();
+   if(!offline&&m.build===RELEASE.build){
+    await call('repair');offline=(await call('status')).ready;
+    if(!offline)throw Error('worker')
+   }
+   if(!newer(m,RELEASE)){
+    if(m.version!==RELEASE.version||m.build!==RELEASE.build||m.saveSchema!==VERSION)throw Error('manifest');
+    available=null;say(lang('Đang dùng bản mới nhất.','Up to date.'));return
+   }
+   if(m.saveSchema<VERSION)throw Error('manifest');
+   if(staged!==m.build)await Promise.all(m.resources.map(async a=>{
+    const r=await fetch(new URL(a.path+'?release='+m.build,base),{method:'HEAD',cache:'no-store',redirect:'error',signal:ac.signal});
+    if(r.status!==200||!types[a.path].test(r.headers.get('Content-Type')||''))throw Error('files')
+   }));
+   const key='pfp_notice_v1';
+   let seen=false;try{seen=localStorage.getItem(key)===m.version}catch{}
+   if(manual||!seen||available?.build===m.build){
+    available=m;checkpoint(key,m.version);
+    say(staged===m.build?lang('Đã tải đủ.','Download complete.'):lang('Có bản mới. Tải trước để kiểm tra đầy đủ.','Update available. Download to verify.'))
+   }else say('')
+  }catch(e){report(e)}finally{clearTimeout(timer);working=false;paint()}
+ }
+ async function download(){
+  if(working||!available)return;
+  working=true;say(lang('Đang tải…','Downloading…'));
+  try{await call('stage',available.build);staged=available.build;say(lang('Đã kiểm tra đủ file. Chưa đổi phiên bản.','Files verified. Not activated yet.'))}
+  catch(e){report(e)}finally{working=false;progress=null;paint()}
+ }
+ function safe(){
+  return !document.hidden&&!el('modal-settings').classList.contains('hidden')&&!el('atelier')?.open&&
+    !activeNpcModal&&!awarding&&!player.sittingTrade&&performance.now()>=forgeLock&&!eating&&!profileAccess.pending&&
+    !state.receipt&&(!gameStarted||safeForBuild()&&!seaBeast&&!action&&!delayed.length&&!projectiles.length&&
+     !enemies.some(e=>e.isBoss&&!e.dead&&e.aggroed))
+ }
+ async function activate(){
+  if(working||!available||staged!==available.build)return;
+  working=true;say(lang('Đang xác nhận và sao lưu…','Verifying and backing up…'));
+  try{
+   if(state.receipt){working=false;say(lang('Hãy mở lại quầy quay trái và xác nhận kết quả trước khi cập nhật.','Confirm the last roll at the fruit market before updating.'),true);return}
+   if(!safe())throw Error('busy');
+   if(!sw?.controller)throw Error('worker');
+   const token=await call('trial',staged);
+   if(!safe())throw Error('busy');
+   if(!writeSave()||!checkpoint(activeSaveKey()+'_update',lastStored)||localStorage.getItem(activeSaveKey())!==lastStored)throw Error('save');
+   sessionStorage.setItem('pfp_trial_account',JSON.stringify({token,account:currentAccount,key:activeSaveKey(),revision,play:gameStarted}));
+   departing=true;location.replace('./?pfpTrial='+encodeURIComponent(token))
+  }catch(e){departing=false;working=false;report(e)}
+ }
+ function resumeAccount(){
+  if(!pfpTrial||!web)return;
+  const entry=JSON.parse(sessionStorage.getItem('pfp_trial_account'));
+  if(entry?.token!==pfpTrial||!/^(@local|@legacy|[a-z0-9_]{3,18})$/.test(entry.account)||entry.account==='admin')throw Error('trial');
+  currentAccount=entry.account;resumePlay=!!entry.play;
+  const raw=localStorage.getItem(activeSaveKey());
+  if(!raw||entry.key!==activeSaveKey()||entry.revision!==JSON.parse(raw).revision||raw!==localStorage.getItem(activeSaveKey()+'_update'))throw Error('save')
+ }
+ async function boot(){
+  if(pfpBroken)return;
+  try{
+   mode(input);paint();
+   if(pfpTrial&&web){
+    if(!saveReady||!validSave(snapshot(),true)||conflict||!sw?.controller||pfpBroken||localStorage.getItem(activeSaveKey())!==lastStored)throw Error('save');
+    if(resumePlay){refreshHUD();renderWorld()}
+    await call('confirm',RELEASE.build,pfpTrial);
+    history.replaceState(null,'','./');sessionStorage.removeItem('pfp_trial_account')
+   }
+   pfpBooted=true;clearTimeout(pfpTimeout);el('bootPfp').remove();
+   if(pfpTrial){writeSave();if(resumePlay&&state.created)enterGame(true)}
+   if(web){
+    if(sw&&sw.controller)try{const s=await call('status');offline=s.ready&&s.live===RELEASE.build;staged=s.staged||'';paint();if(offline&&pfpTrial&&gameStarted)toast(lang('Đã cập nhật • ','Updated • ')+RELEASE.version)}catch{}
+    check()
+   }
+  }catch{pfpRecovery()}
+ }
+ addEventListener('pointerdown',e=>mode(e.pointerType==='mouse'?'keys':'touch'),true);
+ addEventListener('keydown',e=>{if(!editing()&&!e.ctrlKey&&!e.metaKey)mode('keys')},true);
+ addEventListener('appinstalled',()=>{installed=true;pfpPrompt=null;paint()});
+ for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,()=>{paint();scheduleCanvasResize()});
+ addEventListener('online',()=>{checkedAt=0;if(pfpBooted)check()});
+ addEventListener('offline',()=>{if(pfpBooted)say(lang('Đang chơi ngoại tuyến.','Playing offline.'))});
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&pfpBooted){check();scheduleCanvasResize()}
+ });
+ addEventListener('pageshow',e=>{if(e.persisted){departing=false;lastTime=lastFrameRender=0;releaseInputs();check()}});
+ return {boot,paint,label,resumeAccount,lock}
+})();
+
 window.onload = function () {
   currentAccount=storage.getItem('pfp_v3_local')==='1'?'@local':(storage.getItem('pfp_account_save_@local_player7')||storage.getItem('pfp_account_save_@local_grand6'))?'@local':(storage.getItem('pfp_v8_organic_save_player7')||storage.getItem('pfp_v8_organic_save')||storage.getItem('pfp_v8_organic_save_grand6'))?'@legacy':'@local';
+  Dock.resumeAccount();el('accountVersion').textContent=RELEASE.version;
+  el('loadLine').textContent='Đang dựng thế giới và đọc hồ sơ…';
   buildWorldObjects();buildSolids();placeCaches();setupWorld();
   placeBoards();
   loadSave();if(!state.race){applyRaceDefaults();writeSave()}updateAccountUI();
@@ -11727,7 +12000,7 @@ window.onload = function () {
   updateMainMenuLanguage();
   addChatMsg('System', t('sysWelcome'), '#fde047');
 
-  requestAnimationFrame(gameLoop);
+  requestAnimationFrame(()=>{Dock.boot();requestAnimationFrame(gameLoop)});
 };
 </script>
 

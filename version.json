@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "build": "2026121801",
+  "date": "2026-12-18",
+  "saveSchema": 7,
+  "compatibility": {
+    "protocol": 1,
+    "minSave": 3
+  },
+  "notes": {
+    "vi": {
+      "new": "Cài game, chơi offline, tải trước bản mới và chuyển nhân vật bằng JSON.",
+      "balance": "Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.",
+      "fixes": "Kiểm tra backup, chặn cập nhật khi đang chiến đấu và nhả điều khiển khi đổi ứng dụng."
+    },
+    "en": {
+      "new": "Install the game, play offline, preload updates and transfer a captain via JSON.",
+      "balance": "EXP, Beli, damage and fruit odds are unchanged.",
+      "fixes": "Verified backups, safe update gates and input release when switching apps."
+    }
+  },
+  "resources": [
+    {
+      "path": "index.html",
+      "bytes": 6546264,
+      "sha256": "987219a9049e19b2a41fd60797b01ee2178c52b993ed5f0535b97dc2f3a382f6"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 600,
+      "sha256": "4ecd1c56f6720dbcf0d6a6539a2abefa6786d383ca2098df59d5dd1f388fe9f5"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 7013,
+      "sha256": "e2b1011fb7bd830edb53a0308da10f0108c5f8eb5d023def7ee866ebcb72d8ba"
+    },
+    {
+      "path": "favicon.png",
+      "bytes": 1904,
+      "sha256": "0ab581306ff3c0ee4659368d6340a17567cb9d3c6c012a9fa346333fb4a81b42"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 12394,
+      "sha256": "64fd3d79d142fe2a83bd1bf1d26974cadff46e6e05955ef0a9ecb9f5b7c7c68a"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 55394,
+      "sha256": "cd74f252c1dd7c2bd91dbed4056fec341bb424e027b2b08e39bf8db719f02df7"
+    },
+    {
+      "path": "icon-maskable.png",
+      "bytes": 46642,
+      "sha256": "f839ee05a10e4e2d8cd27007f140ca02bd91341c09bf304507bd70ea25b996a8"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 11328,
+      "sha256": "2b59b7821b0f5584018bef346320ce3949d24b5be928189d2c2e7900acd7be6f"
+    }
+  ]
+}
