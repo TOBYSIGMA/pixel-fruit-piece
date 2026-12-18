@@ -1,29 +1,29 @@
 {
-  "version": "1.0.1",
-  "build": "2026121802",
-  "date": "2026-12-18",
-  "saveSchema": 7,
+  "version": "1.0.2",
+  "build": "2026121901",
+  "date": "2026-12-19",
+  "saveSchema": 8,
   "compatibility": {
     "protocol": 1,
     "minSave": 3
   },
   "notes": {
     "vi": {
-      "new": "Nút Thử âm thanh trong Cài đặt phát hai nốt để kiểm tra loa.",
-      "balance": "Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.",
-      "fixes": "Thử mở lại âm thanh khi nhấc tay, khi quay lại từ ứng dụng khác và khi trình duyệt đóng phiên âm thanh."
+      "new": "Chuyển Guest sang tài khoản trên máy, có sao lưu trước khi chuyển.",
+      "balance": "Tăng EXP nhiệm vụ 50–100%. Cân bằng quay, shop và trái trên đảo. Mỗi loại chỉ giữ 1 quả vật lý, trái dư cũ được chuẩn hóa, không bồi thường. Tạm khóa Trade.",
+      "fixes": "Đồng bộ khung hình khi đóng bàn phím, khôi phục âm thanh và thao tác chạm khi quay lại. Cải thiện kiểm tra save khi cập nhật."
     },
     "en": {
-      "new": "Test sound in Settings plays two notes to check audio output.",
-      "balance": "EXP, Beli, damage and fruit odds are unchanged.",
-      "fixes": "Retry audio on touch release, app return and closed browser audio contexts."
+      "new": "Move Guest progress to a local profile with automatic backup.",
+      "balance": "Quest XP +50–100%. New fruit odds. Only one stored fruit per type. Old duplicates consolidated without compensation. Trade closed.",
+      "fixes": "Viewport, touch and audio recovery on mobile. Safer save migration."
     }
   },
   "resources": [
     {
       "path": "index.html",
-      "bytes": 6549524,
-      "sha256": "cadf479822947f3987307df399356ed9f58506ade97f14006c36288952d48ad3"
+      "bytes": 6566170,
+      "sha256": "8739017225608d377cfd7d6c2add5dc518d9d31c04975480d457a243aa637738"
     },
     {
       "path": "manifest.webmanifest",
@@ -32,8 +32,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 7013,
-      "sha256": "e2b1011fb7bd830edb53a0308da10f0108c5f8eb5d023def7ee866ebcb72d8ba"
+      "bytes": 7112,
+      "sha256": "1c9eac3234a823ffa724c6b70446930cb4cb3c913031101ef989847c9a101e4d"
     },
     {
       "path": "favicon.png",

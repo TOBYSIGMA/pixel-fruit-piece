@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Pixel Fruit Piece • Ultimate Player Experience Remaster</title>
+<title>Pixel Fruit Piece • 1.0.2</title>
   <style>
     :root {
       --extra-safe-left: 0px;
@@ -494,12 +494,25 @@ button:focus-visible{outline:3px solid #fff1a3}
   #hud-bottom-center { transform:translateX(-50%) scale(.78)!important; }
 }
 </style>
-<style>/* The overscan absorbs fractional pixels during Safari's toolbar and rotation transitions. */
+<style>/* Visual viewport measured independently from the scrolling keyboard. */
 html,body,#main-menu,canvas#gameCanvas,canvas#nameCanvas{
- width:100vw!important;height:100vh!important;height:100dvh!important;
- width:max(100vw,var(--real-w,100vw))!important;
- height:max(100dvh,var(--real-h,100dvh))!important;overflow:hidden
-}
+ width:var(--real-w,100vw)!important;height:var(--real-h,100dvh)!important;overflow:hidden
+} 
+.fruitChoice{margin:auto;max-width:min(380px,90vw);max-height:85dvh;overflow:auto;padding:16px;background:#fff0c9;color:#4e2818;text-align:center;border:4px solid #824429;box-shadow:0 0 0 3px #fbc359;font-size:15px;line-height:1.4}
+.fruitChoice::backdrop{background:rgb(64 43 40 / 53%)}
+.fruitChoice .prize{display:block;margin:0 auto}
+.fruitChoice button{padding:10px;margin:6px}
+#menu-utility #transferGuest[hidden],#menu-utility #otherGuest[hidden]{display:none!important}
+html[data-short="1"] #atelier[open]{overflow:auto!important}
+html[data-short="1"] #atelier .tailorMain{min-height:180px}
+html[data-short="1"] #atelier footer{position:sticky;bottom:0;z-index:4;background:#ffe5ae}
+#atelier[open]{position:fixed;top:var(--real-top,0px);left:var(--real-left,0px);right:auto;bottom:auto;margin:0;transform:translate(calc(var(--real-w,100vw)/2 - 50%),calc(var(--real-h,100dvh)/2 - 50%))}
+#modal-backdrop,#menu-utility{top:var(--real-top,0px)!important}
+@media (orientation:portrait){#transferGuest{font-size:13px}} 
+
+
+
+
 #main-menu{position:fixed;inset:0;margin:0;box-sizing:border-box;background-color:#6ab04c}
 #springSky{position:absolute;inset:-2px;display:block;width:calc(100% + 4px)!important;height:calc(100% + 4px)!important;max-width:none;pointer-events:none}
 #save-status{position:fixed;z-index:150;bottom:var(--safe-b);left:12vw;width:76vw;text-align:center;font-size:12px;color:#632615;background:#ffd899;padding:6px;pointer-events:none}
@@ -821,7 +834,7 @@ button,.bf-slot{-webkit-touch-callout:none;-webkit-tap-highlight-color:transpare
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pixel Fruit Piece">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon.png" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="pfp-build" content="pfp-2026121802"></head>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="pfp-build" content="pfp-2026121901"></head>
 <body><style>
 #bootPfp{position:fixed;inset:0;z-index:2147483646;background:#0a838c;color:#fff3c2;display:grid;place-content:center;text-align:center;padding:24px;font:bold 16px/1.6 monospace}
 #bootPfp b{font-size:clamp(21px,5vw,36px);text-shadow:3px 3px #633043;color:#ffd964}
@@ -830,7 +843,7 @@ button,.bf-slot{-webkit-touch-callout:none;-webkit-tap-highlight-color:transpare
 </style>
 <div id="bootPfp"><b>PIXEL FRUIT PIECE</b><span id="loadLine">Đang đọc dữ liệu trò chơi…</span><a hidden href="./">Mở lại bản ổn định</a></div>
 <script>
-const RELEASE=/*release*/{"version":"1.0.1","build":"2026121802","date":"2026-12-18","saveSchema":7,"compatibility":{"protocol":1,"minSave":3},"notes":{"vi":{"new":"Nút Thử âm thanh trong Cài đặt phát hai nốt để kiểm tra loa.","balance":"Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.","fixes":"Thử mở lại âm thanh khi nhấc tay, khi quay lại từ ứng dụng khác và khi trình duyệt đóng phiên âm thanh."},"en":{"new":"Test sound in Settings plays two notes to check audio output.","balance":"EXP, Beli, damage and fruit odds are unchanged.","fixes":"Retry audio on touch release, app return and closed browser audio contexts."}}}/*end*/;
+const RELEASE=/*release*/{"version":"1.0.2","build":"2026121901","date":"2026-12-19","saveSchema":8,"compatibility":{"protocol":1,"minSave":3},"notes":{"vi":{"new":"Chuyển Guest sang tài khoản trên máy, có sao lưu trước khi chuyển.","balance":"Tăng EXP nhiệm vụ 50–100%. Cân bằng quay, shop và trái trên đảo. Mỗi loại chỉ giữ 1 quả vật lý, trái dư cũ được chuẩn hóa, không bồi thường. Tạm khóa Trade.","fixes":"Đồng bộ khung hình khi đóng bàn phím, khôi phục âm thanh và thao tác chạm khi quay lại. Cải thiện kiểm tra save khi cập nhật."},"en":{"new":"Move Guest progress to a local profile with automatic backup.","balance":"Quest XP +50–100%. New fruit odds. Only one stored fruit per type. Old duplicates consolidated without compensation. Trade closed.","fixes":"Viewport, touch and audio recovery on mobile. Safer save migration."}}}/*end*/;
 const pfpTrial=new URLSearchParams(location.search).get('pfpTrial');
 let pfpBooted=false,pfpBroken=false,pfpPrompt=null;
 function pfpRecovery(){
@@ -953,6 +966,18 @@ body:has(#lab:not([hidden])) #toast-area{visibility:hidden}
    #detail .moveRow small{grid-column:2;margin:0}
    #detail .detailActions{flex-wrap:wrap}
   }
+ @media(orientation:landscape) and (max-width:690px){
+ #hud-bottom-center #hud-hotbar-scroll .beltItem:not(.more){width:7vw!important;min-width:0!important}
+ #hud-bottom-center #hud-hotbar-scroll{max-width:47vw!important}
+ #hud-bottom-center .beltItem.more{max-width:7vw!important}
+ }
+ @media(orientation:portrait) and (max-width:540px){
+ #hud-right-cluster{bottom:calc(var(--safe-b) + 108px + var(--pad-lift,0px))!important}
+ #hud-bottom-left{bottom:calc(var(--safe-b) + 107px)!important}
+ }
+ #account-message{font-size:12px!important}
+ #account-panel input{font-size:16px!important}
+ 
   </style>
   <style>
 #portDock{padding:10px;display:grid;gap:7px;background:#ffeab9;border:2px solid #915129;color:#542e21;font:600 12px/1.42 Arial,sans-serif;flex-shrink:0}
@@ -1035,11 +1060,12 @@ html[data-input=keys] .keyTag{display:block}
         <div class="flex items-center justify-between mb-3"><b id="menu-utility-title" class="text-amber-200">Tài khoản</b><button onclick="closeMenuUtility()" class="rounded-lg paper px-3 py-1"><svg shape-rendering="crispEdges" viewBox="0 0 17 17" class="w-4 h-4" aria-hidden="true"><path fill="#512911" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM8 11h1v1h-1zM12 9h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM4 9h1v1h-1zM7 12h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM15 11h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1z"/><path fill="#e55233" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1z"/></svg></button></div>
         <section id="menu-account-panel"><b style="color:#76441d;font-size:12px">Pixel Fruit Piece · v<span id="accountVersion"></span></b>
           <div class="flex items-center justify-between gap-2 mb-2"><b class="text-cyan-200 text-xs tracking-wider">TÀI KHOẢN</b><span id="account-state" class="text-[10px] text-amber-300">Chưa đăng nhập</span></div>
-<button class="bf-yellow-btn w-full py-2 mb-2" onclick="localVoyage()">Hành trình riêng • Từ cấp 1 / Tiếp tục</button>
+<button class="bf-yellow-btn w-full py-2 mb-2" onclick="localVoyage()">Guest • Tiếp tục trên máy</button>
+ <button hidden id="otherGuest" class="bf-yellow-btn w-full py-2 mb-2" onclick="localVoyage(true)">Mở Guest cũ khác</button>
           <input id="account-user" autocomplete="username" maxlength="18" placeholder="Tên tài khoản" class="w-full mb-2 rounded-lg paper border border-slate-600 px-3 py-2 text-sm text-white">
           <input id="account-pass" autocomplete="current-password" type="password" maxlength="32" placeholder="Mật khẩu" class="w-full rounded-lg paper border border-slate-600 px-3 py-2 text-sm text-white">
-          <div class="grid grid-cols-2 gap-2 mt-2"><button onclick="loginAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-4 4l3 3m-6 0l3 3"/></svg> Đăng nhập</button><button onclick="registerAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg> Tạo tài khoản</button></div>
-          <div id="account-message" class="text-[10px] text-slate-300 mt-2 leading-relaxed">Tài khoản demo lưu trên thiết bị này, chưa đồng bộ trực tuyến; đừng dùng mật khẩu quan trọng.</div>
+          <div class="grid grid-cols-2 gap-2 mt-2"><button onclick="loginAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-4 4l3 3m-6 0l3 3"/></svg> Đăng nhập</button><button onclick="registerAccount()" class="menu-secondary !min-h-0 py-2"><svg shape-rendering="crispEdges" viewBox="0 0 24 24" class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg> Tạo mới • Lv 1</button></div><button id="transferGuest" class="bf-yellow-btn w-full py-2 mt-2" onclick="profileAccess(true,true)">Chuyển Guest sang tài khoản mới</button>
+          <div id="account-message" class="text-[10px] text-slate-300 mt-2 leading-relaxed">Tạo tài khoản bắt đầu từ cấp 1. Muốn giữ tiến trình, chọn Chuyển Guest. Dữ liệu chỉ lưu trên máy này.</div>
         </section>
         <section id="menu-look-panel" class="hidden">
           <div class="flex items-center justify-between mb-1"><b class="text-cyan-200 text-xs">NGOẠI HÌNH</b><span id="race-label" class="text-[10px] text-amber-300">Tộc: —</span></div>
@@ -1548,33 +1574,33 @@ html[data-input=keys] .keyTag{display:block}
       </div>
     </div>
 
-    <!-- I. 2-CHAIR FRUIT TRADE MODAL -->
-    <div id="modal-trade" class="modal-box hidden bf-modal-box w-full max-w-xl">
-      <div class="bf-modal-header px-4 py-2 flex items-center justify-between">
-        <div class="w-6"></div>
-        <h3 id="hdr-trade" class="text-lg font-bold text-white bf-stroke">Bàn Đổi Trái Ác Quỷ (2 Ghế)</h3>
-        <button onclick="exitTradeChairs()" class="w-7 h-7 rounded paper border-2 border-black text-white font-bold text-sm">X</button>
-      </div>
-      <div class="p-3 modal-scroll flex flex-col gap-2.5 text-sm">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bf-row p-2 flex flex-col gap-1.5">
-            <div id="lbl-trade-you" class="text-xs font-bold text-sky-400">BẠN (Ghế Trái)</div>
-            <div id="trade-slot-me" class="min-h-[54px] paper rounded p-1.5 flex flex-wrap gap-1"></div>
-            <div id="lbl-trade-bag" class="text-[11px] text-slate-400">Bấm trái trong túi để đặt lên bàn:</div>
-            <div id="trade-bag-me" class="flex flex-wrap gap-1 max-h-24 modal-scroll"></div>
-          </div>
-          <div class="bf-row p-2 flex flex-col gap-1.5">
-            <div id="lbl-trade-them" class="text-xs font-bold text-amber-400">Đề Xuất Đổi (Ghế Phải)</div>
-            <div id="trade-slot-them" class="min-h-[54px] paper rounded p-1.5 flex flex-wrap gap-1"></div>
-            <div id="trade-status-them" class="text-[11px] text-emerald-400">Đang chờ đề nghị của bạn…</div>
-          </div>
-        </div>
-        <div class="flex items-center justify-between">
-          <span id="lbl-trade-foot" class="text-xs text-slate-400">Ngồi 2 ghế đối diện để trao đổi Trái Ác Quỷ</span>
-          <button id="btn-trade-confirm" onclick="executeTrade()" class="bf-toggle-on px-4 py-1.5 text-xs">XÁC NHẬN ĐỔI</button>
-        </div>
-      </div>
-    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   </div>
 
@@ -1702,9 +1728,9 @@ document.addEventListener('selectstart', e => {
 // Start Web Audio inside a trusted input event, including taps outside buttons.
 function unlockAudio(){
  try {
-  SoundFX.init();
+  SoundFX.init(true);
   const ac=SoundFX.ctx;
-  if(!ac || (unlockAudio.done && ac.state==='running'))return;
+  if(!ac || ac.state!=='running'||unlockAudio.done)return;
   const src=ac.createBufferSource();src.buffer=ac.createBuffer(1,1,ac.sampleRate);src.connect(ac.destination);
   src.onended=()=>src.disconnect();src.start(0);unlockAudio.done=true;
  }catch(err){unlockAudio.done=false}
@@ -1716,7 +1742,9 @@ for(const type of ['pointerdown','keydown','pointerup','touchend','click']){
  },{capture:true,passive:true})
 }
 function recoverVisibleAudio(){
- if(!document.hidden && SoundFX.ctx && SoundFX.ctx.state!=='running') SoundFX.init()
+ if(document.hidden||!SoundFX.ctx)return;
+ SoundFX.init(true);
+ if(SoundFX.ctx?.state==='running'){SFXPack.applyVolumes(true);SoundFX._ambT=.5}
 }
 window.addEventListener('pageshow',recoverVisibleAudio);
 window.addEventListener('focus',recoverVisibleAudio);
@@ -1874,14 +1902,14 @@ const I18N = {
     honorLabel: 'Honor',
     currentFaction: 'Current Faction:',
     soloNote: 'Solo Mode — Online leaderboards will unlock in the Online update.',
-    tradeTitle: 'Devil Fruit Trade Table (2 Chairs)',
-    tradeYou: 'YOU (Left Chair)',
-    tradeBagHint: 'Tap stored fruits to offer:',
-    tradeThem: 'OFFER (Right Chair)',
-    tradeWaiting: 'Waiting for your offer...',
-    tradeMatched: 'Counter-offer placed on the table!',
-    tradeFoot: 'Sit across 2 chairs to trade Devil Fruits',
-    confirmTrade: 'CONFIRM TRADE',
+
+
+
+
+
+
+
+
     notEnoughEn: 'Not enough Energy!',
     notEnoughBeli: 'Not enough Beli!',
     gachaCooldownToast: 'Gacha is on cooldown! Wait {m}m.',
@@ -1899,15 +1927,15 @@ const I18N = {
     ateToast: 'Ate {fruit}! Check your skills in the bag.',
     storedToast: 'Stored {fruit} in Inventory!',
     droppedToast: 'Dropped {fruit} on the ground!',
-    boardBoatToast: 'Boarded {boat} ({seats} Seats)! Use Joystick / WASD to sail.',
+    boardBoatToast: 'Boarded {boat} ({seats} Seats)!',
     leaveBoatToast: 'Disembarked from the ship.',
     spawnBoatToast: 'Launched {boat} ({seats} Seats) at the pier! Walk to the dock and press [Board Ship].',
     questAccepted: 'Quest Accepted: Defeat {req} {name}',
     questDone: 'Quest Complete! +{exp} EXP & +${beli}',
-    tradeSuccess: 'Devil Fruit Trade completed! Check your Inventory.',
+
     boardAction: 'Board Ship: {name} [F]',
     pickFruitAction: 'Pick up {name} [F]',
-    sitTradeAction: 'Sit at Trade Table [F]',
+    sitTradeAction:'Trade closed [F]',
     inStock: 'Buy',
     outOfStock: 'Out of Stock',
     launchShip: 'Launch Ship',
@@ -2031,14 +2059,14 @@ const I18N = {
     honorLabel: 'Điểm danh dự',
     currentFaction: 'Phe hiện tại:',
     soloNote: 'Chơi đơn. Bảng xếp hạng trực tuyến chưa mở.',
-    tradeTitle: 'Bàn Đổi Trái Ác Quỷ (2 Ghế)',
-    tradeYou: 'BẠN (Ghế Trái)',
-    tradeBagHint: 'Bấm trái trong túi để đặt lên bàn:',
-    tradeThem: 'Đề Xuất Đổi (Ghế Phải)',
-    tradeWaiting: 'Đang chờ bạn chọn trái...',
-    tradeMatched: 'Đối phương đã đặt trái đổi tương xứng!',
-    tradeFoot: 'Ngồi 2 ghế đối diện để trao đổi Trái Ác Quỷ',
-    confirmTrade: 'XÁC NHẬN ĐỔI',
+
+
+
+
+
+
+
+
     notEnoughEn: 'Không đủ Năng lượng!',
     notEnoughBeli: 'Không đủ Beli!',
     gachaCooldownToast: 'Vòng quay đang hồi chiêu! Chờ {m} phút.',
@@ -2056,15 +2084,15 @@ const I18N = {
     ateToast: 'Đã ăn {fruit}! Xem chiêu trong túi đồ.',
     storedToast: 'Đã cất {fruit} vào Tủ Đồ!',
     droppedToast: 'Đã vứt {fruit} ra đất!',
-    boardBoatToast: 'Đã lên {boat} ({seats} chỗ)! Dùng Joystick / WASD để lái tàu.',
+    boardBoatToast: 'Đã lên {boat} ({seats} chỗ)!',
     leaveBoatToast: 'Đã rời ghế lái xuống thuyền.',
     spawnBoatToast: 'Đã hạ thủy {boat} ({seats} chỗ) ngoài cầu cảng! Đi tới cảng và bấm [Lên Thuyền].',
     questAccepted: 'Đã nhận nhiệm vụ hạ {req} {name}',
     questDone: 'Hoàn thành nhiệm vụ! +{exp} EXP & +${beli}',
-    tradeSuccess: 'Đổi trái thành công. Hãy kiểm tra kho đồ.',
+
     boardAction: 'Lên Thuyền: {name} [F]',
     pickFruitAction: 'Nhặt {name} [F]',
-    sitTradeAction: 'Ngồi Bàn Đổi Trái [F]',
+    sitTradeAction:'Trade đã khóa [F]',
     inStock: 'Mua',
     outOfStock: 'Hết Hàng',
     launchShip: 'Hạ Thủy',
@@ -2159,12 +2187,12 @@ function applyStaticLocalization() {
   document.getElementById('btn-crew-join').textContent = t('joinStrawHat');
   document.getElementById('lbl-func-bounty-hdr').textContent = t('bountyHdr');
   document.getElementById('btn-toggle-faction').textContent = t('switchFaction');
-  document.getElementById('hdr-trade').textContent = t('tradeTitle');
-  document.getElementById('lbl-trade-you').textContent = t('tradeYou');
-  document.getElementById('lbl-trade-bag').textContent = t('tradeBagHint');
-  document.getElementById('lbl-trade-them').textContent = t('tradeThem');
-  document.getElementById('lbl-trade-foot').textContent = t('tradeFoot');
-  document.getElementById('btn-trade-confirm').textContent = t('confirmTrade');
+
+
+
+
+
+
   const vi = state.settings.lang === 'vi';
   const quickLabels = {
     'lbl-set-lang-title': vi ? 'Ngôn ngữ' : 'Language',
@@ -2186,7 +2214,7 @@ function applyStaticLocalization() {
 const SoundFX = {
   ctx: null,
   musicClock:0,
-  init() {
+  init(gesture=false) {
     if(document.hidden)return;
     if (this.ctx?.state==='closed') {
       for(const loop of Object.values(SFXPack.loops)){loop.stopped=true;clearTimeout(loop.timer)}
@@ -2197,9 +2225,19 @@ const SoundFX = {
     }
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) try{this.ctx = new AC()}catch(e){return}
+      if (AC) try{
+        const ac=this.ctx=new AC();
+        ac.onstatechange=()=>{
+         if(ac!==this.ctx)return;
+         if(ac.state==='running'){this.retryAt=0;SFXPack.applyVolumes(true);this._ambT=.5}
+         else{unlockAudio.done=false;if(!document.hidden&&/interrupted|suspended/.test(ac.state))this.init()}
+        }
+      }catch(e){return}
     }
-    if(this.ctx && /suspended|interrupted/.test(this.ctx.state))try{this.ctx.resume()?.catch(()=>{})}catch(e){}
+    if(this.ctx&&/suspended|interrupted/.test(this.ctx.state)&&(gesture||!(performance.now()<this.retryAt))){
+     this.retryAt=performance.now()+1500;
+     try{this.ctx.resume()?.catch(()=>{unlockAudio.done=false})}catch{unlockAudio.done=false}
+    }
     if(this.ctx&&!SFXPack.started)SFXPack.start(this.ctx);
   },
   pianoNote(freq, dur = 0.45, vol = 0.055) {
@@ -2717,7 +2755,7 @@ const SFXPack = {
   },
   play(layers, grp) {
     const ctx = SoundFX.ctx;
-    if (document.hidden||!ctx || !this.out || !layers) return false;
+    if (document.hidden||ctx?.state!=='running'||!ctx || !this.out || !layers) return false;
     let found = false; // true = a sample exists for this event (even if dropped by the voice cap), so no synth fallback
     for (const L of layers) {
       const name = this.pick(L[0]);
@@ -2806,18 +2844,19 @@ const MusicPlayer = {
   play(name) {
     if (this.want === name) return;
     this.want = name;
-    if (!name) { this.fade(1.5); return; }
-    this.load(name, () => { if (this.want === name) this.start(name); });
+    if (!name) { this.fade(0); return; }
+    this.load(name, () => { if(this.want===name&&!document.hidden&&state.settings.bgm&&this.cur!==name)this.start(name); });
   },
   fade(sec) {
     const ctx = SoundFX.ctx, n = this.node; this.node = null; this.cur = null;
-    if (!n || !ctx) return;
+    if(!n||!ctx)return;
+    if(!sec){try{n.src.stop();n.src.disconnect();n.g.disconnect()}catch{}return}
     try { n.g.gain.cancelScheduledValues(ctx.currentTime); n.g.gain.setTargetAtTime(0, ctx.currentTime, sec / 3); } catch (e) {}
     setTimeout(() => { try { n.src.stop(); n.g.disconnect(); } catch (e) {} }, sec * 1000 + 800);
   },
   start(name) {
     const ctx = SoundFX.ctx; if (!ctx || !SFXPack.music || !this.buf[name]) return;
-    this.fade(1.8);
+    this.fade(0);
     try {
       const src = ctx.createBufferSource(); src.buffer = this.buf[name]; src.loop = true;
       const g = ctx.createGain(); g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(1, ctx.currentTime + 2.2);
@@ -3503,7 +3542,7 @@ ISLANDS.forEach((isl, idx) => {
   if (idx === 0 || idx === 6) NPCS.push({ id: 'gun_' + isl.id, type: 'gun', islandId: isl.id, nameEn: 'Gun Dealer', nameVi: 'Người bán súng', x: isl.x - 50, y: isl.y + 125, shirt: '#fb923c' });
   if (idx === 1 || idx === 4) NPCS.push({ id: 'haki_' + isl.id, type: 'haki', islandId: isl.id, nameEn: 'Ability Teacher (Haki/Soru)', nameVi: 'Thầy dạy Haki, Soru và Geppo', x: isl.x + 135, y: isl.y - 40, shirt: '#22d3ee' });
   if (idx === 5) NPCS.push({ id: 'sanji_baratie', type: 'sanji', islandId: isl.id, nameEn: 'Sanji (Black Leg Style)', nameVi: 'Sanji (Võ Hắc Cước)', x: isl.x + 140, y: isl.y + 55, shirt: '#fb923c' });
-  if (idx === 0 || idx === 3 || idx === 5) TRADE_TABLES.push({ id: 'trade_' + isl.id, nameEn: 'Fruit Trade Table', nameVi: 'Bàn Đổi Trái', x: isl.x + 75, y: isl.y + 135 });
+  if (idx === 0 || idx === 3 || idx === 5) TRADE_TABLES.push({ id: 'trade_' + isl.id, nameEn: 'Trade • Closed', nameVi: 'Trade • Đã khóa', x: isl.x + 75, y: isl.y + 135 });
 });
 // Spread every island's NPCs into clearly separated stations (minimum 112 world units).
 ISLANDS.forEach(isl => {
@@ -3578,7 +3617,7 @@ const DEFAULT_STATE = {
   crew: null,
   pvp: false,
   stockEnd: Date.now() + 5400 * 1000,
-  stockFruits: ['kilo', 'spin', 'rubber', 'flame'],
+  stockFruits: ['kilo', 'spin', 'ice', 'flame'],
   gachaEnd: 0,
   settings: { sfx: true, bgm: false, graphics: 'high', fpsCap: 60, camSens: 1.0, camZoom: 1.0, lockPov: false, lang: 'vi', shake:true, notchMargin: 0, volMusic: 0.7, volSkill: 1, volAmbient: 1, volUI: 1 }
 };
@@ -3644,7 +3683,7 @@ function sanitizeSave(){
  opts.camZoom=bounded(opts.camZoom,.55,1.85);opts.camSens=bounded(opts.camSens,.3,2.5);opts.notchMargin=bounded(opts.notchMargin,0,48);
  const q=s.quest,o=q&&ISLANDS.find(a=>a.id===q.islandId);
  const mob=o&&[...o.mobs,o.boss].find(m=>m&&m.id===q.targetId);
- if(mob&&num(q.req)>num(q.cur))activeQuest={...q,nameVi:mob.nameVi,nameEn:mob.nameEn,req:num(q.req),cur:num(q.cur),rewExp:num(q.rewExp),rewBeli:num(q.rewBeli)};
+ if(mob&&num(q.req)>num(q.cur))activeQuest={...q,nameVi:mob.nameVi,nameEn:mob.nameEn,req:num(q.req),cur:num(q.cur),rewExp:questTerms(o,mob,num(q.req)).rewExp,rewBeli:num(q.rewBeli)};
 }
 
 // A writer must still own the snapshot it loaded. No lease survives a closed tab.
@@ -3681,13 +3720,16 @@ function migrateFields(p){
    if(acc(p.hand))p.hand=p.bar[0]||null
   }
  };
- for(let v=p.version??3;v<VERSION;v++)steps[v]();
+ for(let v=p.version??3;v<VERSION;v++)steps[v]?.();
  return p
 }
 function applyImport(p){
  const key=activeSaveKey(),old=saveReady?JSON.stringify(snapshot()):lastStored;
  if(!validSave(p,true))return false;
+ if(saveReady&&state.receipt&&(p.receipt?.key!==state.receipt.key||p.receipt?.id!==state.receipt.id||p.gachaEnd!==state.gachaEnd))return false;
+ if(saveReady&&state.gachaEnd>Date.now()&&p.gachaEnd<state.gachaEnd)p={...p,gachaEnd:state.gachaEnd};
  if(conflict||storage.getItem(key)!==lastStored||storage.volatile.has(key))return false;
+ if(redirectUser||(!saveReady&&lastStored==null&&localStorage.getItem(activeSaveKey())!==null))return false;
  if(old&&!checkpoint(key+(saveReady?'_restore':'_damaged'),old))return false;
  const disk=lastStored;
  stagingImport=true;
@@ -3698,9 +3740,9 @@ function applyImport(p){
   if(!validSave(data,true)||localStorage.getItem(key)!==disk)throw Error();
   const raw=JSON.stringify(data);
   if(!checkpoint(key,raw))throw Error();
-  lastStored=raw;revision=data.revision;return true
+  lastStored=raw;revision=data.revision;showMigrationNotice();return true
  }catch{
-  loadSave(old||null);return false
+  loadSave(old||null);lastStored=disk;return false
  }finally{stagingImport=false}
 }
 function textSave(root,tools,offer,fail){
@@ -3722,7 +3764,61 @@ async function localVerifier(pw,stored){
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},key,256);
  return {salt:btoa(String.fromCharCode(...salt)),value:btoa(String.fromCharCode(...new Uint8Array(bits)))}
 }
-async function profileAccess(create){
+const MOVE_LOG='pfp_move_v8';
+let redirectUser='';
+function guestRaw(base){
+ for(const ext of ['_player7','_grand6','']){
+  const raw=storage.getItem(base+ext);if(raw!=null)return raw
+ }
+ return null
+}
+function guestSlot(){
+ return guestRaw('pfp_account_save_@local')!=null?'@local':guestRaw('pfp_v8_organic_save')!=null?'@legacy':'@local'
+}
+function hasOtherGuest(){
+ return guestRaw('pfp_account_save_@local')!=null&&guestRaw('pfp_v8_organic_save')!=null
+}
+function canMove(){
+ return ['@local','@legacy'].includes(currentAccount)&&saveReady&&!conflict&&!redirectUser&&!!lastStored
+}
+function profileAccess(create,move=false){
+ const run=()=>accessProfile(create,move);
+ return navigator.locks?.request?navigator.locks.request('pfp-profiles',run):run()
+}
+// The source marker is the commit point. A partial destination is never playable.
+function recoverMove(){
+ const raw=localStorage.getItem(MOVE_LOG);if(!raw)return;
+ const {src,u,token}=JSON.parse(raw,safeKey);
+ if(!['pfp_account_save_@local_player7','pfp_v8_organic_save_player7'].includes(src)||!/^[a-z0-9_]{3,18}$/.test(u)||!token)throw Error('journal');
+ const dst='pfp_account_save_'+u+'_player7';
+ const data=JSON.parse(localStorage.getItem(dst)),db=JSON.parse(localStorage.getItem(ACCOUNT_INDEX_KEY)||'{}');
+ if(JSON.parse(localStorage.getItem(src))?.moveToken===token){
+  if(data?.transferId!==token||db[u]?.transferId!==token)throw Error('incomplete move')
+ }else{
+  if(db[u]?.transferId===token){delete db[u];backupOrStop(ACCOUNT_INDEX_KEY,JSON.stringify(db))}
+  if(data?.transferId===token)localStorage.removeItem(dst)
+ }
+ localStorage.removeItem(MOVE_LOG)
+}
+function moveGuest(u,before,db){
+ const src=activeSaveKey(),dst='pfp_account_save_'+u+'_player7';
+ if(localStorage.getItem(MOVE_LOG)||localStorage.getItem(ACCOUNT_INDEX_KEY)!==before||localStorage.getItem(dst)!=null||!writeSave()||localStorage.getItem(src)!==lastStored)throw Error('conflict');
+ const token=fruitUUID(),data=JSON.parse(lastStored,safeKey);
+ data.accountName=u;data.transferId=token;db[u].transferId=token;
+ if(!validSave(data,true))throw Error('data');
+ backupOrStop(src+'_transfer8',lastStored);
+ backupOrStop(MOVE_LOG,JSON.stringify({src,u,token}));
+ try{
+  backupOrStop(dst,JSON.stringify(data));
+  if(localStorage.getItem(ACCOUNT_INDEX_KEY)!==before||localStorage.getItem(src)!==lastStored)throw Error('conflict');
+  backupOrStop(ACCOUNT_INDEX_KEY,JSON.stringify(db));
+  if(localStorage.getItem(src)!==lastStored)throw Error('conflict');
+  backupOrStop(src,JSON.stringify({guestMoved:u,moveToken:token}));
+  saveReady=false
+ }finally{recoverMove()}
+}
+
+async function accessProfile(create,move=false){
  if(profileAccess.pending||!pfpBooted)return;
  profileAccess.pending=true;
  try{
@@ -3732,10 +3828,15 @@ async function profileAccess(create){
   const before=localStorage.getItem(ACCOUNT_INDEX_KEY),db=JSON.parse(before??'{}');
   if(!isMap(db))throw Error();
   const old=owns(db,u)?db[u]:null;
-  if(create&&(old!=null||['','_grand6','_player7'].some(ext=>localStorage.getItem('pfp_account_save_'+u+ext)!=null)))return say('Tên này đã có dữ liệu.','This profile already exists.');
+  if(create&&(old!=null||['','_grand6','_player7'].some(ext=>localStorage.getItem('pfp_account_save_'+u+ext)!=null)))return say('Tên này đã có dữ liệu. Hãy dùng tên khác.','This profile already exists.');
   if(!create&&(!old||(typeof old==='string'?old!==pw:(await localVerifier(pw,old)).value!==old.value)))return say('Sai tên hoặc mật khẩu cục bộ.','Invalid local account.');
   if(create||typeof old==='string'&&crypto.subtle){
-   db[u]=await localVerifier(pw);
+   db[u]=await localVerifier(pw); 
+   if(move){
+    if(!canMove()||gameStarted||el('menu-utility').classList.contains('hidden'))return say('Hãy mở Guest hợp lệ trước.','Select a valid guest first.');
+    if(!confirm(vi('Chuyển ','Move ')+state.nick+' • Lv '+state.level+' → '+u+vi(' trên máy này? Sau đó đăng nhập để tiếp tục.',' on this device? Sign in to continue later.')))return;
+    moveGuest(u,before,db)
+   }else
    if(localStorage.getItem(ACCOUNT_INDEX_KEY)!==before||!checkpoint(ACCOUNT_INDEX_KEY,JSON.stringify(db)))throw Error()
   }
   if(gameStarted||el('menu-utility').classList.contains('hidden'))return;
@@ -3743,23 +3844,102 @@ async function profileAccess(create){
   const ok=loadSave();updateAccountUI();applyStaticLocalization();refreshHUD();
   if(!ok)return say('Bản lưu lỗi. Vào Cài đặt để phục hồi.','Invalid save. Restore in Settings.');
   state.accountName=u;applyRaceDefaults();
-  if((create||!lastStored||!JSON.parse(lastStored).race)&&!writeSave())throw Error();
-  setAccountMessage(vi('Đang dùng hồ sơ trên máy • ','Local profile • ')+u+' · '+raceName(state.race),true)
+  if((create&&!move||!lastStored||!JSON.parse(lastStored).race)&&!writeSave())throw Error();
+  el('save-status').hidden=true;setAccountMessage(vi('Đang dùng hồ sơ trên máy • ','Local profile • ')+u+' · '+raceName(state.race),true)
  }catch{setAccountMessage(vi('Không thể mở hoặc lưu tài khoản. Kiểm tra bộ nhớ và HTTPS.','Cannot access account. Check storage and HTTPS.'))}
  finally{profileAccess.pending=false}
 }
 
+let duplicateNotice=false,saveTransaction=false;
+function repairOptional(p){
+ for(const k of ['skillTimers','tips','mods','doneHunts','misses'])p[k]??={};
+ p.revision??=0;p.pity??=0;
+ if(isMap(p.settings))p.settings.keys??=defaults(false);
+ if(isMap(p.pack)&&Array.isArray(p.bar)){
+  p.bar=[...new Set(p.bar.filter(id=>owns(p.pack,id)&&p.pack[id]?.type!=='mat'&&p.pack[id]?.type!=='acc'))];
+  if(p.hand!=null&&!p.bar.includes(p.hand))p.hand=p.bar[0]||null
+ }
+}
+function saveOriginal(key,raw,p,source){
+ const prior=localStorage.getItem(key+'_raw8');
+ if(prior!=null&&prior!==raw)backupOrStop(key+'_previous8',prior);
+ backupOrStop(key+'_raw8',raw);
+ backupOrStop(key+'_meta8',JSON.stringify({source,schema:p.version??3,version:p.savedWith||(p.version===7?'1.0.0 / 1.0.1':'legacy'),target:8,time:Date.now()}))
+}
+function showMigrationNotice(){
+ if(!duplicateNotice)return;
+ duplicateNotice=false;
+ alert(vi('Phiên bản 1.0.2 áp dụng giới hạn mỗi loại Trái Ác Quỷ tối đa 1 quả trong túi. Các trái trùng loại đã được chuẩn hóa. Những tiến trình khác của bạn được giữ nguyên.','Version 1.0.2 keeps one physical fruit per type. Duplicates were consolidated. Your other progress is preserved.'))
+}
+// All changes to inventory and currency share a single durable save.
+function safeCommit(){
+ if(!saveReady||conflict||stagingImport||departing||awarding||storage.volatile.has(activeSaveKey()))return false;
+ const key=activeSaveKey(),data=snapshot();data.revision=revision+1;
+ try{
+  const raw=JSON.stringify(data);
+  if(!validSave(JSON.parse(raw,safeKey),true))return false;
+  if(localStorage.getItem(key)!==lastStored)return staleTab();
+  localStorage.setItem(key,raw);
+  if(localStorage.getItem(key)!==raw)return staleTab();
+  lastStored=raw;revision=data.revision;return true
+ }catch{return false}
+}
+function fruitTransaction(fn){
+ if(storage.getItem(activeSaveKey())!==lastStored)return staleTab();
+ if(saveTransaction||conflict||!saveReady||stagingImport||!lastStored||storage.volatile.has(activeSaveKey())){
+  saveNotice('Chưa thể lưu. Kiểm tra bộ nhớ và các tab game.');return false
+ }
+ const before=JSON.stringify(snapshot()),disk=lastStored;
+ saveTransaction=true;
+ try{
+  fn();
+  if(safeCommit())return true
+ }catch(err){console.warn('Fruit transaction',err.message)}
+ finally{saveTransaction=false}
+ if(!conflict){
+  stagingImport=true;
+  try{loadSave(before);lastStored=disk}finally{stagingImport=false}
+ }
+ saveNotice('Chưa lưu được giao dịch. Không trừ thêm tiền. Kiểm tra bộ nhớ rồi tải lại.');
+ return false
+}
+// Compare source fields that must survive normalization, before changing the active slot.
+function verifyProgress(p,after){
+ if(p.version!==7)return;
+ const same=(a,b)=>a===b||isMap(a)&&isMap(b)&&Object.keys(a).every(k=>same(a[k],b[k]))||
+  Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,j)=>same(x,b[j]));
+ const check=(a,b,k)=>{if(!same(a,b))throw Error('migration '+k)};
+ for(const k of ['level','exp','beli','bounty','stats','statPoints','faction','mastery','abilities','homeIslandId','race','redeemedCodes','haki','unlockedBoats','worn','missions','routes','itemMastery','itemMasteryExp','masteryExp']){
+  if(p[k]!=null)check(p[k],after[k],k)
+ }
+ if(p.nick&&safeNick(p.nick))check(safeNick(p.nick),after.nick,'name');
+ for(const [id,i] of Object.entries(p.pack)){
+  if(i.type==='held'){if(!storedFruit(i.key,after))throw Error('fruit');continue}
+  for(const k of ['type','key','plus','n','locked'])if(i[k])check(i[k],after.pack[id]?.[k],id)
+ }
+ if(p.hand&&p.bar.includes(p.hand)&&owns(p.pack,p.hand))check(p.hand,after.hand,'hand');
+ if(p.quest&&!p.quest.route&&p.quest.cur<p.quest.req)check(p.quest.cur,after.quest?.cur,'quest')
+}
+
 function loadSave(input=null) {
   if(input&&saveReady&&(conflict||storage.getItem(activeSaveKey())!==lastStored))return staleTab();
-  saveReady=false;
+  saveReady=false;duplicateNotice=false;redirectUser='';
+  player.sittingTrade=null;tradeMyOffer=[];tradeNpcOffer=[];
+  el('save-status').hidden=true;
   try {
-    const key=activeSaveKey(),disk=storage.getItem(key),raw=input??disk??storage.getItem(legacySaveKey()+"_grand6")??storage.getItem(legacySaveKey());let migrated=false;
+    const key=activeSaveKey(),disk=localStorage.getItem(key),base=legacySaveKey(),
+      source=disk!==null?key:localStorage.getItem(base+'_grand6')!==null?base+'_grand6':base,
+      raw=input??disk??localStorage.getItem(source);let migrated=false,original=null;
     
     lastStored=disk;conflict=false;revision=0;
     try{revision=clean(JSON.parse(disk)?.revision,0,1e12)}catch{}
     state=JSON.parse(JSON.stringify(DEFAULT_STATE));activeQuest=null;
     if (raw!=null) {
       let p=JSON.parse(raw,safeKey);
+      if(p?.guestMoved&&currentAccount.startsWith('@')){
+       redirectUser=p.guestMoved;throw Error('moved')
+      }
+      if(p?.version===7)repairOptional(p);
       if(!validSave(p,false)||p.version==null&&(!isMap(p.stats)||!isMap(p.settings)||!intIn(p.exp)))throw Error('data');
       if(p.version>=5&&!validSave(p,true))throw Error('save v5/6');
       if(p.version===4&&!validSave(p,true)){
@@ -3771,7 +3951,8 @@ function loadSave(input=null) {
        if(malformed)throw Error('inventory')
       }
       if(p.version!==VERSION){
-       backupOrStop(key+'_migration',raw);migrateFields(p);migrated=true
+       original=JSON.parse(raw,safeKey);if(!stagingImport)saveOriginal(key,raw,p,source);
+       migrateFields(p);migrated=true
       }
       const base=state;
       state = {
@@ -3794,17 +3975,26 @@ function loadSave(input=null) {
     recalcVitals();restoreWorld();
     loadCaptain(!!raw);
     refreshHotbarAndSkills();saveReady=true;
-    if(input||!disk||!revision||migrated)writeSave();
+    if(SoundFX.ctx)SFXPack.applyVolumes(true);
+    if(original)verifyProgress(original,snapshot());
+    if(!stagingImport){
+     if(!validSave(JSON.parse(JSON.stringify(snapshot()),safeKey),true))throw Error('data');
+     if(migrated){
+      if(!pfpTrial||pfpBooted){if(!safeCommit())throw Error('backup');showMigrationNotice()}
+     }else if(input||!disk||!revision)writeSave()
+    }
     return true
   }catch(err){
-    console.warn('Save unavailable',err.message);if(err.message==='backup')saveNotice('Không thể sao lưu. Đã khóa ghi.');
+    saveReady=false;
+    if(err.message!=='moved')console.warn('Save unavailable',err.message);
+    saveNotice(redirectUser?'Guest đã chuyển sang '+redirectUser+'. Hãy đăng nhập trên máy này.':err.message==='backup'?'Không ghi được bản sao hoặc bản mới. Save cũ được giữ nguyên. Kiểm tra dung lượng rồi tải lại.':'Không thể đọc save. Đã khóa ghi. Tải lại hoặc phục hồi trong Cài đặt.');
     state=JSON.parse(JSON.stringify(DEFAULT_STATE));activeQuest=null;installInventory();recalcVitals();restoreWorld();loadCaptain(false);
-    if(err.message!=='backup')saveNotice(vi('Bản lưu lỗi. Đã khóa ghi. Hãy nhập bản sao trong Cài đặt.','Save invalid. Writes locked. Import a backup in Settings.'));return false
+    return false
   }
 }
 let awarding=0;
 function writeSave(){
- if(awarding||conflict||stagingImport||departing||pfpTrial&&!pfpBooted)return false;
+ if(saveTransaction||awarding||conflict||stagingImport||departing||pfpTrial&&!pfpBooted)return false;
  if(!saveReady||!state.pack||state.inventoryVersion!==3)return false;
  const data=snapshot();
  if(!validSave(data,true)||data.roster.some(a=>!Number.isFinite(a.hp+a.x+a.y))||!Number.isFinite(player.hp+player.en+player.x+player.y)){saveNotice(vi('Dữ liệu bất thường, tạm dừng lưu.','Invalid progress. Saving paused.'));return false}
@@ -3919,21 +4109,119 @@ function tickTimers(dt){
   if(node)showCooldown(node,k,player.cooldowns[k])
  }
 }
+const FRUIT_LIFE=600000,WILD_PERIOD=360000;
+function fruitUUID(){
+ return crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+}
+function stampFruit(key,source='Legacy Unknown'){
+ const old=source==='Legacy Unknown';
+ return {uid:fruitUUID(),fruitType:key,source,acquired:old?null:Date.now(),transactionId:old?null:fruitUUID(),version:old?null:RELEASE.version}
+}
+function recordFruit(origin){
+ if(!state.fruitHistory.some(x=>x.uid===origin.uid))state.fruitHistory.push({...origin});
+ state.fruitHistory=state.fruitHistory.slice(-48)
+}
+function storedFruit(key,s=state){return Object.values(s.pack).find(i=>i.type==='held'&&i.key===key)}
+function freshFruitId(){
+ let id;do{id='held:'+(++state.serial)}while(owns(state.pack,id)||worldFruits.some(x=>x.id===id)||state.receipt?.id===id);
+ return id
+}
+function validEconomy(p){
+ if(!isMap(p.pack)||!Array.isArray(p.fruitHistory)||p.fruitHistory.length>48||!intIn(p.wildDue))return false;
+ const keys=new Set(),ids=new Set(),uids=new Set();
+ function accept(id,k,t){
+  if(!/^held:\d{1,13}$/.test(id)||ids.has(id)||uids.has(t?.uid)||!t?.uid||t.fruitType!==k||!owns(DEVIL_FRUITS,k))return false;
+  ids.add(id);uids.add(t.uid);return true
+ }
+ for(const i of Object.values(p.pack))if(i?.type==='held'){
+  if(keys.has(i.key)||!accept(i.id,i.key,i.origin))return false;
+  keys.add(i.key)
+ }
+ const r=p.receipt;
+ if(r&&(r.temp?!accept(r.id,r.key,r.origin):p.pack[r.id]?.type!=='held'||p.pack[r.id].key!==r.key))return false;
+ if(!Array.isArray(p.drops)||p.drops.filter(x=>x?.wild).length>2)return false;
+ for(const x of p.drops)if(!x||!accept(x.id,x.fruitId,x.origin)||x.wild&&!intIn(x.expires))return false;
+ return true
+}
+function prepareFruits(s,old,bar,hand){
+ for(const k of ['trade','tradeState','sittingTrade','tradeMyOffer','tradeNpcOffer','pendingTrade','counterOffer','offer'])delete s[k];
+ s.fruitHistory=Array.isArray(s.fruitHistory)?s.fruitHistory.filter(o=>o?.uid).slice(-48):[];
+ s.wildDue=intIn(s.wildDue)?s.wildDue:Date.now()+WILD_PERIOD;
+ s.fruitVersion=4;
+ if(!old)return;
+ const winners=new Map(),priority=i=>i.id===hand?0:bar.includes(i.id)?1+bar.indexOf(i.id):Infinity;
+ for(const i of Object.values(old))if(i.type==='held'){
+  const prev=winners.get(i.key);
+  if(!prev||priority(i)<priority(prev))winners.set(i.key,i)
+ }
+ for(const i of Object.values(old))if(i.type==='held'){
+  const winner=winners.get(i.key);
+  if(i!==winner){
+   if(i.locked)winner.locked=true;
+   if(s.receipt?.id===i.id&&s.receipt.key===i.key)s.receipt={key:i.key,id:winner.id};
+   if(s.goal?.key===i.id)s.goal.key=winner.id;
+   delete old[i.id];duplicateNotice=true
+  }
+ }
+}
+function drawFruit(pool){return pool[Math.floor(Math.random()*pool.length)]}
+function marketPicks(){
+ // One fixed fruit, two distinct everyday fruits, and one weighted showcase.
+ const featured=drawFruit(shopPool),pool=Object.keys(DEVIL_FRUITS).filter(k=>k!=='kilo'&&k!==featured&&['common','uncommon','rare'].includes(DEVIL_FRUITS[k].rarity));
+ const take=()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+ return ['kilo',take(),take(),featured]
+}
+function fruitDropAt(i){
+ let x=player.x+Math.cos(player.facing)*52,y=player.y+Math.sin(player.facing)*52;
+ if(blocked(x,y)){x=player.x;y=player.y}
+ worldFruits.push({id:i.id,x,y,fruitId:i.key,origin:i.origin,islandName:'Đã thả',expires:Date.now()+FRUIT_LIFE});nearObj=null
+}
+function resolveExtra(r,eat){
+ if(state.receipt!==r||!r.temp||eating||!gameStarted)return false;
+ if(eat&&state.pack[state.power]?.locked){alert('Năng lực hiện tại đang khóa. Bạn có thể thả trái tạm.');return false}
+ if(eat&&!confirm(vi('Ăn trái tạm và thay năng lực hiện tại?','Eat this fruit and replace your current power?')))return false;
+ if(!fruitTransaction(()=>{
+  delete state.receipt;
+  if(eat)learnPower(r.key,r.origin);else fruitDropAt(r)
+ }))return false;
+ if(eat)SoundFX.fruitEat();else SoundFX.fruitDrop();
+ refreshHotbarAndSkills();refreshHUD();return true
+}
+let extraDialog=null;
+function resolveDialog(){
+ const r=state.receipt;
+ if(!gameStarted||!r?.temp||extraDialog||inMenu())return;
+ releaseInputs();resetAction();
+ const dlg=extraDialog=tag('dialog','fruitChoice');
+ const choose=eat=>{
+  if(!resolveExtra(state.receipt,eat))return;
+  dlg.close();dlg.remove();extraDialog=null
+ };
+ dlg.oncancel=e=>e.preventDefault();
+ dlg.append(Spring.itemImage(r.key,'prize'),tag('h3','',locName(DEVIL_FRUITS[r.key])),
+  tag('p','',vi('Đã có 1 quả trong túi. Trái trên tay chỉ có thể ăn hoặc thả xuống đất trong 10 phút.','Already stored. Eat the extra fruit or drop it for 10 minutes.')),
+  btn(vi('Ăn trái tạm','Eat extra'),()=>choose(true),'bf-toggle-on'),btn(vi('Thả xuống đất','Drop'),()=>choose(false),'bf-yellow-btn'));
+ document.body.append(dlg);dlg.showModal();renderWorld()
+}
+
 function grant(type,key,id=null,n=1){
  if(type!=='mat'&&!owns(catalog[type],key))return null;
  if(type==='held'){
+  if(storedFruit(key))return null;
   if(!id||!/^held:\d+$/.test(id)||owns(state.pack,id)){
-   do{id='held:'+(++state.serial)}while(owns(state.pack,id))
+   id=freshFruitId()
   }else state.serial=Math.max(state.serial,bounded(Number(id.slice(5)),0,1e12));
  }else id=type+':'+key;
  const i=state.pack[id]??={type,key,id};
  if(canTemper(i))i.plus??=0;
  if(type==='mat')i.n=Math.floor(bounded((i.n||0)+n));
+ if(type==='held'||type==='fruit')i.origin??=stampFruit(key);
  return id
 }
 function installInventory(){
  const s=state,modern=s.inventoryVersion===3&&s.pack&&typeof s.pack==='object',old=s.pack,bar=s.bar,hand=s.hand;
  s.pack={};s.bar=[];s.hand=null;s.power=null;s.serial=Math.floor(bounded(s.serial,0,1e12));
+ prepareFruits(s,modern?old:null,bar,hand);
  const wearable=i=>i&&i.type!=='mat';
  if(modern){
   for(const obj of Object.values(old)){
@@ -3942,7 +4230,7 @@ function installInventory(){
    if(obj.type==='held'&&owns(s.pack,obj.id)&&s.pack[obj.id].key===obj.key)continue;
    const id=grant(obj.type,obj.key,obj.id,Math.floor(bounded(obj.n,1)));
    if(id&&obj.locked===true)s.pack[id].locked=true;
-   if(id&&obj.type==='held'&&owns(DEVIL_FRUITS,obj.offer)&&obj.offer!==obj.key)s.pack[id].offer=obj.offer;
+   if(id&&['held','fruit'].includes(obj.type)&&obj.origin?.uid)s.pack[id].origin=obj.origin;
    if(id&&canTemper(s.pack[id]))s.pack[id].plus=Math.floor(bounded(obj.plus,0,5));
    if(obj.type==='fruit'&&id)s.power=id
   }
@@ -3963,9 +4251,12 @@ function installInventory(){
     s.itemMastery[id]=s.mastery[type]||1;s.itemMasteryExp[id]??=s.masteryExp[type]||0
    }
   }
-  for(const k of s.storedFruits)grant('held',k);
-  if(s.heldFruit)s.bar.push(selected.held=grant('held',s.heldFruit));
-  for(const k of s.quickFruitSlots)if(k)s.bar.push(grant('held',k));
+  const physical=k=>{const i=storedFruit(k);if(i){duplicateNotice=true;return i.id}return grant('held',k)};
+  for(const k of s.storedFruits)physical(k);
+  if(s.heldFruit)s.bar.push(selected.held=physical(s.heldFruit));
+  for(const k of s.quickFruitSlots)if(k){const id=physical(k);if(!s.bar.includes(id))s.bar.push(id)}
+
+
   for(const [k,n] of Object.entries(s.materials))if(n)grant('mat',k,null,n);
   s.hand=selected[s.equippedSlot]||s.bar[0]||null;
  }
@@ -3973,7 +4264,11 @@ function installInventory(){
  s.bar=s.bar.filter(id=>s.pack[id]?.type!=='acc');
  if(!s.bar.includes(s.hand))s.hand=s.bar[0]||null;
  s.inventoryVersion=3;
- if(owns(DEVIL_FRUITS,s.pendingRoll)){const id=grant('held',s.pendingRoll);s.bar.push(id);s.receipt={id,key:s.pendingRoll}}
+ if(owns(DEVIL_FRUITS,s.pendingRoll)&&!s.receipt){
+  const key=s.pendingRoll,id=grant('held',key);
+  if(id){s.bar.push(id);s.receipt={id,key}}
+  else s.receipt={id:freshFruitId(),key,temp:true,origin:stampFruit(key)}
+ }
  for(const k of ['storedFruits','heldFruit','quickFruitSlots','pendingRoll','lang','materials','unlockedMelees','unlockedAccessories','unlockedSwords','unlockedGuns','equippedSlot',...Object.values(kinds).map(t=>'equipped'+t)])delete s[k];
  // Read-only views for combat formulas. Only IDs and the pack are serialized.
  Object.defineProperties(s,{
@@ -3983,13 +4278,15 @@ function installInventory(){
   equippedAccessory:{get:()=>s.pack[s.worn]?.key||null}
  });
  for(const type of ['melee','sword','gun'])Object.defineProperty(s,'equipped'+kinds[type],{get:()=>current()?.type===type?current().key:null});
- worldFruits=worldFruits.filter(o=>o.wild);
+ worldFruits=[];nearObj=null;
  const used=new Set(Object.keys(s.pack));
  for(const o of Array.isArray(s.drops)?s.drops:[])if(o&&/^held:\d+$/.test(o.id)&&!used.has(o.id)&&owns(DEVIL_FRUITS,o.fruitId)&&Number.isFinite(o.x+o.y)){
-  used.add(o.id);s.serial=Math.max(s.serial,bounded(Number(o.id.slice(5)),0,1e12));worldFruits.push({...o,wild:false})
+  if(o.expires&&o.expires<=Date.now())continue;
+  used.add(o.id);s.serial=Math.max(s.serial,bounded(Number(o.id.slice(5)),0,1e12));
+  worldFruits.push({...o,wild:!!o.wild,origin:o.origin||stampFruit(o.fruitId)})
  }
  loadTimers(s);
- if(s.receipt&&(!owns(DEVIL_FRUITS,s.receipt.key)||s.pack[s.receipt.id]?.key!==s.receipt.key))delete s.receipt;
+ if(s.receipt&&!s.receipt.temp&&(!owns(DEVIL_FRUITS,s.receipt.key)||s.pack[s.receipt.id]?.key!==s.receipt.key))delete s.receipt;
  delete s.cooldowns;delete s.timers;delete s.drops;
  restoreAdventure(s);
  restoreVoyage(s);
@@ -4024,14 +4321,27 @@ function commitGear(){
  recalcVitals();refreshHotbarAndSkills();refreshHUD();writeSave()
 }
 function holdPhysicalFruit(fid,id){
- const uid=grant('held',fid,id);if(!uid)return;
- hint('fruit');
- equipItem(uid,true);SoundFX.fruitPick();lootNote(uid)
+ const picked=worldFruits.find(o=>o.fruitId===fid&&o.id===id);
+ if(!picked||state.receipt?.temp||picked.expires<=Date.now())return false;
+ if(storedFruit(fid)){toast(vi('Bạn đã có loại trái này trong túi.','Already stored.'),'info',fid);return false}
+ if(!fruitTransaction(()=>{
+  worldFruits.splice(worldFruits.indexOf(picked),1);
+  const uid=grant('held',fid,id);if(!uid||uid!==id)throw Error('fruit');
+  const origin=state.pack[id].origin={...picked.origin};
+  if(picked.wild)origin.acquired=Date.now();
+  recordFruit(origin);pin(id);state.hand=id
+ }))return false;
+ resetAction();hint('fruit');refreshHotbarAndSkills();refreshHUD();SoundFX.fruitPick();lootNote(id);return true
 }
-function learnPower(key){
+
+
+
+
+function learnPower(key,origin){
  cancelFruitTransientState();resetAction();
- if(state.power)removeItem(state.power);
+ if(state.power){skillBank.delete(state.power);removeItem(state.power)}
  state.power=grant('fruit',key);pin(state.power);state.hand=state.power;
+ if(origin)state.pack[state.power].origin=origin;
 }
 function confirmEatFruit(){
  if(protectedItem(state.hand)||protectedItem(state.power))return;
@@ -4048,7 +4358,9 @@ function chew(dt){
   SoundFX.tone(180+t*120,'triangle',.065,.07,95);addParticles(player.x,player.y-20,col,8,58)
  }
  if(a.time<1.04)return;
- eating=null;removeItem(a.id);learnPower(a.key);commitGear();SoundFX.fruitEat();
+ eating=null;
+ if(!fruitTransaction(()=>{const origin=state.pack[a.id].origin;removeItem(a.id);learnPower(a.key,origin)}))return;
+ refreshHotbarAndSkills();refreshHUD();SoundFX.fruitEat();
  addShockwave(player.x,player.y,96,col);addParticles(player.x,player.y,col,28);
  toast(t('ateToast',{fruit:locName(DEVIL_FRUITS[a.key])}),'unlock',a.key)
 }
@@ -4059,14 +4371,17 @@ function storePhysicalFruit(){
 function dropPhysicalFruit(id=state.hand){
  if(protectedItem(id))return;
  const i=state.pack[id];if(i?.type!=='held'||eating)return;
- let x=player.x+Math.cos(player.facing)*52,y=player.y+Math.sin(player.facing)*52;
- if(blocked(x,y)){x=player.x;y=player.y}
- if(worldFruits.filter(o=>!o.wild).length>=64){
-  const [old]=worldFruits.splice(worldFruits.findIndex(o=>!o.wild),1);
-  grant('held',old.fruitId,old.id)
- }
- removeItem(id);worldFruits.push({x,y,id,fruitId:i.key,islandName:'Đã thả'});nearObj=null;
- commitGear();closeAllModals();SoundFX.fruitDrop();toast(t('droppedToast',{fruit:locName(definition(i))}),'info',i.key)
+ if(worldFruits.filter(o=>!o.wild).length>=64)return toast('Đã có nhiều trái dưới đất. Hãy nhặt lại trước.','error');
+ if(!confirm(vi('Thả trái? Trái sẽ biến mất sau 10 phút.','Drop fruit? It expires after 10 minutes.')))return;
+ if(!fruitTransaction(()=>{removeItem(id);fruitDropAt(i)}))return;
+ refreshHotbarAndSkills();refreshHUD();closeAllModals();SoundFX.fruitDrop();toast(t('droppedToast',{fruit:locName(definition(i))}),'info',i.key)
+
+
+
+
+
+
+
 }
 
 
@@ -4191,6 +4506,11 @@ function calcDamage(slot, mult = 1.0) {
   return bounded(Math.floor(base * scale * mult * bonus * buso * buddha * masteryBonus * (state.race === 'human' ? 1.10 : 1)));
 }
 
+function questXP(raw,o){return Math.round(raw*(o.minLv<90?1.5:o.minLv<250?1.75:2))}
+function questTerms(o,m,n){
+ const boss=m===o.boss,req=n??(boss?1:m.lv<20?3:m.lv>=250?4:5);
+ return {req,rewExp:questXP(m.exp*(boss?2:req),o),rewBeli:boss?m.beli*2:Math.round(m.beli*req*.6)}
+}
 function xpGain(raw,lv=state.level,target=lv){
  const pace=1.22+.38*Math.exp(-lv/140),gap=lv-target;
  const band=1+Math.min(.82,Math.max(0,gap)/(target<35?19:42));
@@ -4402,8 +4722,9 @@ function tickets(weights){
  }
  return pool
 }
-const drawPool=tickets({common:32,uncommon:26,rare:18,epic:12,legendary:8,mythical:4});
-const wildPool=tickets({common:42,uncommon:28,rare:16,epic:8,legendary:4,mythical:2});
+const drawPool=tickets({common:840,uncommon:600,rare:360,epic:160,legendary:34,mythical:6});
+const wildPool=tickets({common:5000,uncommon:3000,rare:1500,epic:478,legendary:20,mythical:2});
+const shopPool=tickets({uncommon:1000,rare:680,epic:300,legendary:18,mythical:2});
 function groupOdds(g){return 100*drawPool.filter(k=>DEVIL_FRUITS[k].rarity===g).length/drawPool.length+'%'}
 
 
@@ -4411,10 +4732,17 @@ function groupOdds(g){return 100*drawPool.filter(k=>DEVIL_FRUITS[k].rarity===g).
 
 
 
-function spawnWildFruit() {
-  const keysList = Object.keys(DEVIL_FRUITS);
-  const pool=wildPool;
-  const fid = pool[Math.floor(Math.random() * pool.length)];
+
+
+function spawnWildFruit(){
+ const now=Date.now();
+ worldFruits=worldFruits.filter(o=>!o.expires||o.expires>now);
+ if(!gameStarted||!saveReady||now<state.wildDue||conflict||state.receipt?.temp)return;
+ if(worldFruits.filter(f=>f.wild).length>=2){state.wildDue=now+WILD_PERIOD;writeSave();return}
+ const fid=drawFruit(wildPool);
+
+
+
   const isl = ISLANDS[Math.floor(Math.random() * ISLANDS.length)];
   let x,y,ok=false;
   for(let trial=0;trial<96;trial++){
@@ -4422,11 +4750,16 @@ function spawnWildFruit() {
     x=isl.x+Math.cos(a)*r;y=isl.y+Math.sin(a)*r;
     if(pointInPoly(x,y,isl.poly)&&!blocked(x,y)){ok=true;break}
   }
-  if(!ok)return;
-  worldFruits.push({fruitId:fid,islandName:locName(isl),x,y,wild:true});
-  if(worldFruits.filter(f=>f.wild).length>5)worldFruits.splice(worldFruits.findIndex(f=>f.wild),1);
+  if(!ok){state.wildDue=now+30000;return}
+  if(fruitTransaction(()=>{
+   state.wildDue=now+WILD_PERIOD;
+   const origin=stampFruit(fid,'World Spawn');origin.spawned=now;origin.acquired=null;
+   worldFruits.push({id:freshFruitId(),fruitId:fid,islandName:locName(isl),x,y,wild:true,origin,expires:now+900000})
+  }))toast(t('fruitSpawned'));else gameLoop.nextFruit=performance.now()+30000
 
-  if(gameStarted)toast(t('fruitSpawned'));
+
+
+
 }
 
 // --- 11. PHYSICAL FRUIT MECHANIC ---
@@ -4488,7 +4821,7 @@ function clearViewTrails(){
  freezeView=shakeTime=0;gaitTime=-1;stepWeight=0;visualFacing=null;
  player.poseTime=0;player.walkFrame=0;player._stepK=0
 }
-const inMenu=()=>!el('modal-backdrop').classList.contains('hidden');
+const inMenu=()=>!!extraDialog||!el('modal-backdrop').classList.contains('hidden');
 function motion(name,duration,extra={}){
  action={name,duration,left:duration,angle:player.facing,uid:state.hand,...extra}
 }
@@ -4850,7 +5183,7 @@ function hitEnemy(en, dmg, color = '#f87171', knockback = 0, fromX = player.x, f
     missionEvent('kill',en);en.contractElite=false;
     rewardPlayer(en.def.exp*(en.elite?2.05:1),en.def.beli*(en.elite?1.75:1),en.isBoss?130:en.elite?42:25,en.def.lv);
     if(en.isBoss)routeEvent('boss',en.def.id);
-    if (activeQuest && activeQuest.targetId === en.def.id) {
+    if (activeQuest && activeQuest.targetId === en.def.id && activeQuest.islandId===en.island.id) {
       activeQuest.cur++;
       if (activeQuest.cur >= activeQuest.req) {
         SoundFX.questComplete();
@@ -6105,6 +6438,7 @@ function setParent(id,view){
  putLabel(back,vi('‹ Lùi','‹ Back'))
 }
 function openModal(id,back=null) {
+ if(id==='modal-trade')return sitAtTradeTable();
   const old=document.querySelector('.modal-box:not(.hidden)')?.id;
   if(id!=='modal-log')el('pages').classList.remove('unroll');
   if(id!=='modal-npc')activeNpcModal=null;
@@ -6141,6 +6475,7 @@ function closeAllModals() {
   }
   document.getElementById('modal-backdrop').classList.add('hidden');
   document.querySelectorAll('.modal-box').forEach(m => m.classList.add('hidden'));
+  resolveDialog();
 }
 
 // --- 15. SETTINGS ---
@@ -6300,7 +6635,7 @@ function syncSettingsUI() {
   if (typeof syncAudioUI === 'function') syncAudioUI();
 }
 
-// --- 16. STATS, INVENTORY, NPC, STOCK, GACHA & 2-CHAIR TRADE ---
+// --- 16. STATS, INVENTORY, NPC, STOCK, GACHA ---
 let pointBatch=1;
 function projectedStat(key,add){
  const n=state.stats[key]+add;
@@ -6509,16 +6844,22 @@ function goalStatus(){
  if(g.type==='quest'){if(!activeQuest)return 'Đã kết thúc nhiệm vụ';name=locName(activeQuest);n=activeQuest.cur;end=activeQuest.req}
  return name?(n>=end?'✓ ':'◆ ')+name+' '+n+'/'+end:''
 }
+function touchGuide(){return document.documentElement.dataset.input==='touch'}
+function controlHelp(vi){
+ if(touchGuide())return vi?'Kéo joystick trái để di chuyển. Đến gần NPC và chạm Tương tác. Giữ nút Đánh bên phải để nối đòn. Giữ nút kỹ năng, hướng cần rồi thả để tung chiêu.':'Move with the joystick. Tap Interact near an NPC. Hold Attack to chain hits. Hold a skill, aim and release.';
+ const move=['up','left','down','right'].map(keyText).join(''),skills=skillKeys.map(keyText).join(' / ');
+ return vi?'Di chuyển '+move+' • Tương tác '+keyText('interact')+' • Kỹ năng '+skills+'. Giữ chuột trái để đánh. Kéo chuột phải để xoay. Đổi phím trong Cài đặt.':'Move '+move+' • Interact '+keyText('interact')+' • Skills '+skills+'. Hold left click to attack. Drag right to rotate.'
+}
 function steps(){
  const m=state.metrics,t=state.tips,s=state,weapon=Object.values(s.pack).some(i=>['sword','gun'].includes(i.type)&&equipped(i.id));
- return [[t.move,'Di chuyển bằng cần hoặc '+['up','left','down','right'].map(keyText).join(' ')],
- [t.accept||activeQuest||m.completed,'Theo la bàn tới NPC nhiệm vụ, bấm '+keyText('interact')+' hoặc chạm để nhận việc.'],
- [m.kill,'Giữ đánh hoặc chuột trái để hạ quái. Bia tập ở phía đông nam làng Dawn.'],
- [t.dash,'Lướt né bằng '+keyText('dash')+' hoặc nút Lướt.'],
- [spent(s.stats),'Mở Nhân vật ('+keyText('stats')+'), cộng công và phòng thủ.'],
- [t.skill,'Giữ chiêu '+keyText('Z')+' để ngắm, thả để đánh.'],
+ return [[t.move,touchGuide()?'Kéo joystick trái để di chuyển.':'Di chuyển bằng '+['up','left','down','right'].map(keyText).join(' ')],
+ [t.accept||activeQuest||m.completed,touchGuide()?'Theo la bàn đến NPC rồi chạm Tương tác.':'Theo la bàn tới NPC nhiệm vụ, bấm '+keyText('interact')+' hoặc chạm để nhận việc.'],
+ [m.kill,touchGuide()?'Giữ nút Đánh bên phải để hạ quái.':'Giữ đánh hoặc chuột trái để hạ quái. Bia tập ở phía đông nam làng Dawn.'],
+ [t.dash,touchGuide()?'Chạm Lướt để né đòn.':'Lướt né bằng '+keyText('dash')+' hoặc nút Lướt.'],
+ [spent(s.stats),touchGuide()?'Mở Nhân vật để cộng chỉ số.':'Mở Nhân vật ('+keyText('stats')+'), cộng công và phòng thủ.'],
+ [t.skill,touchGuide()?'Giữ nút kỹ năng, chỉnh hướng rồi thả.':'Giữ chiêu '+keyText('Z')+' để ngắm, thả để đánh.'],
  [m.completed,'Hoàn thành nhiệm vụ đầu để nhận thêm 250 Beli.'],
- [t.bag,'Mở Túi đồ ('+keyText('bag')+') để xem và khóa đồ.'],
+ [t.bag,touchGuide()?'Mở Túi đồ để xem và khóa đồ.':'Mở Túi đồ ('+keyText('bag')+') để xem và khóa đồ.'],
  [weapon,'Mua Katana (1.500 Beli) rồi trang bị trong Túi.'],
  [m.higuma,'Săn Higuma tại Dawn khi gần cấp 35.'],
  [m.islands>=2,'Cấp 45 • Tới bến phía nam, dùng thuyền miễn phí sang Goat.']]
@@ -6630,7 +6971,7 @@ function previewTick(now){
  else if(view&&!el('modal-log').classList.contains('hidden'))Spring.previewHero(view.getContext('2d'),state.character,0,0,now)
 }
 function studio(first=false){
- if(fitting||!currentAccount)return;
+ if(!saveReady||fitting||!currentAccount)return;
  releaseInputs();
  const dlg=tag('dialog'),header=tag('header'),main=tag('div','tailorMain'),stage=tag('section','fitting'),form=tag('section','options'),footer=tag('footer');
  dlg.id='atelier';document.body.append(dlg);dlg.append(header,main,footer);
@@ -6646,7 +6987,7 @@ function studio(first=false){
    state.character=lookOf(f.look);state.nick=n;state.looks=f.looks.map(v=>v?lookOf(v):null)
   }
   if(save||first){state.created=true;writeSave()}
-  fitting=null;dlg.close();dlg.remove();
+  name.blur();unlockAudio();fitting=null;dlg.close();dlg.remove();afterKeyboard();
   if(gameStarted)captainPage();else if(first)enterGame()
  };
  dlg.oncancel=e=>{e.preventDefault();exit(false)};
@@ -6860,15 +7201,15 @@ function teleportToHome() {
 
 function refreshStockRotation() {
   if (Date.now() < state.stockEnd) return;
-  state.stockEnd = Date.now() + 5400 * 1000;
-  const all = Object.keys(DEVIL_FRUITS);
-  const picks = ['kilo'];
-  while (picks.length < 4) {
-    const r = all[Math.floor(Math.random() * all.length)];
-    if (!picks.includes(r)) picks.push(r);
-  }
-  state.stockFruits = picks;
-  writeSave();
+  fruitTransaction(()=>{state.stockEnd=Date.now()+5400000;state.stockFruits=marketPicks()})
+
+
+
+
+
+
+
+
 }
 
 let activeNpcModal = null;
@@ -6917,11 +7258,11 @@ function openNPCModal(npc) {
       const recommended=state.level>=recMin && state.level<=recMax;
       const zone=isl.zones[m.zoneIdx];
       const zoneLabel=state.settings.lang==='vi'?zone.labelVi:zone.labelEn;
-      const quota=m.lv<20?3:m.lv>=250?4:5,qxp=m.exp*(quota===3?3:quota===4?4:5),pay=Math.round(m.beli*quota*.6);
+      const {req:quota,rewExp:qxp,rewBeli:pay}=questTerms(isl,m);
       body.innerHTML += `<div class="bf-row p-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-yellow-300 text-xs">${locName(m)} • ${vi('Quái cấp','Lv')} ${m.lv}</div><div class="text-[10px] text-cyan-200">${state.settings.lang==='vi'?'Phù hợp cấp ':'Recommended player Lv.'}${recMin}–${recMax}</div><div class="text-[10px] text-slate-400">${zoneLabel}</div><div class="text-[10px] text-slate-300">x${quota} | +${xpGain(qxp,state.level,m.lv)} EXP & +$${Math.round(pay * 1.22)}</div></div><button onclick="acceptQuest('${m.id}', '${m.nameEn.replace(/'/g, "\\'")}', '${m.nameVi.replace(/'/g, "\\'")}', ${quota}, ${qxp}, ${pay}, '${isl.id}')" class="${recommended?'bf-yellow-btn':'bf-toggle-off'} px-2.5 py-1 text-[11px] shrink-0">${state.settings.lang==='vi'?vi('Nhận','Accept'):'Accept'}</button></div>`;
     });
     const b = isl.boss;
-    body.innerHTML += `<div class="bf-row p-2.5 border-rose-500 flex items-center justify-between gap-2"><div><div class="font-bold text-rose-400 text-xs">${vi('[TRÙM]','[BOSS]')} ${locName(b)} • ${vi('Cấp','Lv')} ${b.lv}</div><div class="text-[10px] text-cyan-200">${state.settings.lang==='vi'?'Đề xuất cấp ':'Recommended player Lv.'}${Math.max(1,b.lv-15)}–${b.lv+20}</div><div class="text-[10px] text-slate-300">x1 | +${xpGain(b.exp*2,state.level,b.lv)} EXP & +$${Math.round(b.beli * 2 * 1.22)}</div></div><button onclick="acceptQuest('${b.id}', '${b.nameEn.replace(/'/g, "\\'")}', '${b.nameVi.replace(/'/g, "\\'")}', 1, ${b.exp * 2}, ${b.beli * 2}, '${isl.id}')" class="bf-toggle-red px-3 py-1 text-xs">${vi('Nhận','Accept')}</button></div>`;
+    body.innerHTML += `<div class="bf-row p-2.5 border-rose-500 flex items-center justify-between gap-2"><div><div class="font-bold text-rose-400 text-xs">${vi('[TRÙM]','[BOSS]')} ${locName(b)} • ${vi('Cấp','Lv')} ${b.lv}</div><div class="text-[10px] text-cyan-200">${state.settings.lang==='vi'?'Đề xuất cấp ':'Recommended player Lv.'}${Math.max(1,b.lv-15)}–${b.lv+20}</div><div class="text-[10px] text-slate-300">x1 | +${xpGain(questTerms(isl,b).rewExp,state.level,b.lv)} EXP & +$${Math.round(b.beli * 2 * 1.22)}</div></div><button onclick="acceptQuest('${b.id}', '${b.nameEn.replace(/'/g, "\\'")}', '${b.nameVi.replace(/'/g, "\\'")}', 1, ${questTerms(isl,b).rewExp}, ${b.beli * 2}, '${isl.id}')" class="bf-toggle-red px-3 py-1 text-xs">${vi('Nhận','Accept')}</button></div>`;
   } else if (npc.type === 'home') {
     document.getElementById('npc-desc').textContent = locName(isl);
     body.innerHTML = `<button onclick="state.homeIslandId='${isl.id}'; writeSave(); closeAllModals(); toast(t('saveHomeToast', { name: '${locName(isl).replace(/'/g, "\\'")}' }));" class="bf-toggle-on py-2 text-xs">${t('saveHomeBtn')}</button>`;
@@ -7011,6 +7352,9 @@ function openNPCModal(npc) {
 
 function acceptQuest(id, nameEn, nameVi, req, rewExp, rewBeli, islandId = null) {
  if(!atNpc('quest')||activeNpcModal.islandId!==islandId)return;
+ const o=islandBy(islandId),m=o&&[...o.mobs,o.boss].find(x=>x.id===id);
+ if(!m)return;
+ ({req,rewExp,rewBeli}=questTerms(o,m));nameVi=m.nameVi;nameEn=m.nameEn;
  if(activeQuest?.targetId===id&&activeQuest.islandId===islandId){closeAllModals();return}
  if(activeQuest&&!confirm(vi('Đổi nhiệm vụ? Tiến độ săn thường hiện tại sẽ mất.','Replace your active quest? Current hunt progress will be lost.')))return;
   activeQuest = { targetId: id, nameEn, nameVi, cur: 0, req, rewExp, rewBeli, islandId };
@@ -7083,13 +7427,15 @@ function buyStockFruit(fid, price) {
   if (state.beli < price) { SoundFX.uiError(); toast(t('notEnoughBeli')); return; }
   if(price!==RARITIES[DEVIL_FRUITS[fid].rarity].price||activeNpcModal?.type!=='stock')return;
   if (!DEVIL_FRUITS[fid]) return;
-  state.beli -= price;
-  // Stock purchases are eaten/equipped immediately; clear every old fruit-specific toggle first.
-  learnPower(fid);
+  if(state.stockEnd<=Date.now()||state.receipt?.temp||!fruitTransaction(()=>{
+   const origin=stampFruit(fid,'Shop');state.beli-=price;learnPower(fid,origin);recordFruit(origin)
+  }))return;
+
+
  hint('fruit');
   SoundFX.coin(); SoundFX.fruitEat();
   refreshHUD(); refreshHotbarAndSkills();
-  writeSave(); closeAllModals();
+  closeAllModals();
   toast((state.settings.lang === 'vi' ? 'Đã ăn và trang bị ' : 'Consumed and equipped ') + locName(DEVIL_FRUITS[fid]),'loot',fid,DEVIL_FRUITS[fid].rarity);
 }
 
@@ -7141,12 +7487,19 @@ function rollGachaFruit(){
  const cost=rollPrice(),now=Date.now(),btn=el('btn-roll-gacha'),reel=el('reel');
  if(conflict||!saveReady||!btn||!inMenu()||activeNpcModal?.type!=='gacha'||distance(activeNpcModal,player)>96||state.receipt||btn.disabled||state.gachaEnd>now||state.beli<cost)return;
  btn.disabled=true;btn.dataset.rolling='1';btn.textContent=t('rollingBtn');
- const pool=tickets(Object.fromEntries(tiers.map((k,j)=>[k,odds()[j]*2]))),key=pool[Math.floor(Math.random()*pool.length)];
- state.pity=RARITIES[DEVIL_FRUITS[key].rarity].order>=4?0:state.pity+1;pityPanel();
- // Payment, unique item and receipt share one storage write. Reveal never awards items.
- const id=grant('held',key);pin(id);state.beli-=cost;state.gachaEnd=now+2700000;
- hint('fruit');
- const receipt=state.receipt={id,key};writeSave();syncGacha();refreshHotbarAndSkills();refreshHUD();lootNote(id);
+ const key=drawFruit(drawPool);
+ if(!fruitTransaction(()=>{
+  const origin=stampFruit(key,'Random'),id=grant('held',key);
+  if(id){state.pack[id].origin=origin;pin(id);state.receipt={id,key}}
+  else state.receipt={id:freshFruitId(),key,temp:true,origin};
+  recordFruit(origin);state.beli-=cost;state.gachaEnd=now+2700000
+ })){delete btn.dataset.rolling;btn.disabled=false;return}
+ const receipt=state.receipt;hint('fruit');syncGacha();refreshHotbarAndSkills();refreshHUD();if(!receipt.temp)lootNote(receipt.id);
+
+
+
+
+
  const list=Object.keys(DEVIL_FRUITS),winner=32;
  reel.replaceChildren();for(let j=0;j<winner+4;j++)reel.append(Spring.itemImage(j===winner?key:list[Math.floor(Math.random()*list.length)],'ticket'));
  const start=performance.now();let last=0,lastW=0,cell=0;
@@ -7170,7 +7523,8 @@ function showWin(receipt){
  }
  el('reveal').replaceChildren(tag('b','',locName(d)+'  •  '+locName(r)),tag('p','',fruitLore(k)));
  btn.disabled=false;btn.textContent=vi('Xác nhận','Confirm');
- btn.onclick=()=>{if(state.receipt===receipt){delete state.receipt;writeSave();closeAllModals()}}
+ if(receipt.temp)btn.textContent=vi('Trùng loại • Ăn hoặc thả','Duplicate • Eat or drop');
+ btn.onclick=()=>{if(state.receipt===receipt&&btn.isConnected&&(receipt.temp||fruitTransaction(()=>{delete state.receipt})))closeAllModals()}
 }
 
 
@@ -7200,53 +7554,60 @@ function buyAbility(id,price){
 
 function buyBlackLeg(){buyWeapon('melee','blackleg')}
 
-// 2-Chair Devil Fruit Trade Table
-let tradeMyOffer = [], tradeNpcOffer = [];
-function sitAtTradeTable(tbl) {
-  if (player.activeBoat) disembarkBoat();
-  player.sittingTrade = tbl;
-  player.x = tbl.x - 36; player.y = tbl.y;
-  tradeMyOffer = []; tradeNpcOffer = [];
-  renderTradeModal();
-  openModal('modal-trade');
+let tradeMyOffer=[],tradeNpcOffer=[];
+function sitAtTradeTable(){
+ tradeMyOffer=[];tradeNpcOffer=[];player.sittingTrade=null;
+ toast(vi('Bàn Trade hiện đang bị khóa để cân bằng nền kinh tế.','Trading is closed for economic balancing.'),'info');
+ return false
 }
+function executeTrade(){return sitAtTradeTable()}
+function renderTradeModal(){return sitAtTradeTable()}
 
-function exitTradeChairs() { closeAllModals(); }
 
-function renderTradeModal() {
-  document.getElementById('trade-slot-me').innerHTML = tradeMyOffer.map(id=>state.pack[id].key).map(f => `<span class="px-2 py-0.5 rounded paper text-xs font-bold flex items-center gap-1">${getFruitSVG(f, 'w-4 h-4')}${locName(DEVIL_FRUITS[f])}</span>`).join('');
-  document.getElementById('trade-slot-them').innerHTML = tradeNpcOffer.map(f => `<span class="px-2 py-0.5 rounded paper text-xs font-bold flex items-center gap-1">${getFruitSVG(f, 'w-4 h-4')}${locName(DEVIL_FRUITS[f])}</span>`).join('');
-  document.getElementById('trade-status-them').textContent = tradeMyOffer.length ? t('tradeMatched') : t('tradeWaiting');
 
-  const bag = document.getElementById('trade-bag-me');
-  bag.innerHTML = '';
-  Object.values(state.pack).forEach(({key:fid,id})=>{
-    if(state.pack[id].locked||state.pack[id].type!=='held'||tradeMyOffer.includes(id))return;
-    const f = DEVIL_FRUITS[fid];
-    if (!f) return;
-    const b = document.createElement('button');
-    b.className = 'px-2 py-0.5 rounded paper  text-xs flex items-center gap-1';
-    b.innerHTML = `${getFruitSVG(f.id, 'w-4 h-4')}<span>${locName(f)}</span>`;
-    rarityStyle(b,state.pack[id]);b.style.borderLeft='4px solid var(--rar)';
-    b.onclick = () => {
-      if(!state.pack[id]||tradeMyOffer.includes(id)||!player.sittingTrade)return;tradeMyOffer.push(id);
-      const pool = Object.keys(DEVIL_FRUITS).filter(k => k !== fid);
-      tradeNpcOffer.push((state.pack[id].offer??=pool[Math.floor(Math.random()*pool.length)]));
-      writeSave();
-      renderTradeModal();
-    };
-    bag.appendChild(b);
-  });
-}
 
-function executeTrade() {
-  if(new Set(tradeMyOffer).size!==tradeMyOffer.length||tradeMyOffer.some(protectedItem)||!player.sittingTrade||!tradeMyOffer.length||tradeMyOffer.some(id=>state.pack[id]?.type!=='held'))return;
-  if(tradeNpcOffer.length!==tradeMyOffer.length||tradeNpcOffer.some((k,j)=>!owns(DEVIL_FRUITS,k)||state.pack[tradeMyOffer[j]]?.offer!==k))return;
-  tradeMyOffer.forEach(removeItem);tradeNpcOffer.forEach(f=>lootNote(grant('held',f)));refreshHotbarAndSkills();
-  tradeMyOffer = []; tradeNpcOffer = [];
-  SoundFX.coin(); writeSave(); exitTradeChairs();
-  toast(t('tradeSuccess'));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // --- 17. CANVAS RENDERING & HIGH-DETAIL CHIBI PIXEL ART ---
 const canvas = document.getElementById('gameCanvas');
@@ -7268,13 +7629,14 @@ function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
   const vw = Math.max(1, Math.round(rect.width || (vv && vv.width) || document.documentElement.clientWidth || window.innerWidth));
   const vh = Math.max(1, Math.round(rect.height || (vv && vv.height) || document.documentElement.clientHeight || window.innerHeight));
+  if(!Number.isFinite(vw+vh)||vw<80||vh<60)return;
   const scale = getRenderScale();
   const nextW = Math.max(1, Math.round(vw * scale));
   const nextH = Math.max(1, Math.round(vh * scale));
   if (canvas.width !== nextW || canvas.height !== nextH) { canvas.width = nextW; canvas.height = nextH; }
   canvas.style.width = '100%'; canvas.style.height = '100%';
   const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-  const nameW = Math.max(1, Math.round(vw*dpr)), nameH = Math.max(1, Math.round(vh*dpr));
+  const nameW = Math.max(1, Math.min(4096,Math.round(vw*dpr))), nameH = Math.max(1, Math.min(4096,Math.round(vh*dpr)));
   if(nameCanvas.width!==nameW) nameCanvas.width=nameW;
   if(nameCanvas.height!==nameH) nameCanvas.height=nameH;
   nameCanvas.style.width='100%'; nameCanvas.style.height='100%';
@@ -7283,24 +7645,70 @@ function resizeCanvas() {
   nameCtx.imageSmoothingEnabled=false;
 }
 
-function fitViewport(){
- const v=window.visualViewport,root=document.documentElement.style;
- const h=Math.ceil(v?.height||innerHeight),w=Math.ceil(v?.width||innerWidth);
- root.setProperty('--real-h',h+'px');root.setProperty('--real-w',w+'px');
- if(state.settings)applyControls();
+let resizeCanvasQueued=false,lastBox='',repeats=0,viewEpoch=0;
+function viewportBox(){
+ const v=window.visualViewport;
+ const w=Math.round(v?.width??innerWidth),h=Math.round(v?.height??innerHeight);
+ if(!Number.isFinite(w+h)||w<80||h<60)return null;
+ return {w,h,top:Math.max(0,Math.round(v?.offsetTop||0)),left:Math.max(0,Math.round(v?.offsetLeft||0))}
 }
-let resizeCanvasQueued = false;
-function scheduleCanvasResize() {
-  if (resizeCanvasQueued) return;
-  resizeCanvasQueued = true;
-  requestAnimationFrame(() => { resizeCanvasQueued = false; fitViewport();resizeCanvas(); });
+function fitViewport(box=viewportBox()){
+ if(!box)return;
+ const root=document.documentElement.style;
+ for(const [k,n] of Object.entries(box))root.setProperty('--real-'+k,n+'px');
+ document.documentElement.dataset.short=box.h<285?'1':'0';
+ if(state.settings)applyControls()
 }
-window.addEventListener('resize', scheduleCanvasResize, {passive:true});
-window.addEventListener('orientationchange', () => setTimeout(scheduleCanvasResize, 80), {passive:true});
-if (window.visualViewport) { window.visualViewport.addEventListener('resize', scheduleCanvasResize, {passive:true}); window.visualViewport.addEventListener('scroll', scheduleCanvasResize, {passive:true}); }
-if (window.ResizeObserver) { const gameCanvasObserver = new ResizeObserver(scheduleCanvasResize); gameCanvasObserver.observe(canvas); }
-canvas.addEventListener('contextlost', e => { e.preventDefault(); });
-canvas.addEventListener('contextrestored', scheduleCanvasResize);
+function scheduleCanvasResize(){
+ if(resizeCanvasQueued)return;
+ resizeCanvasQueued=true;repeats=0;
+ const settle=()=>{
+  const box=viewportBox(),id=JSON.stringify(box);
+  if(!box){resizeCanvasQueued=false;return}
+  if(id!==lastBox){lastBox=id;repeats=0;fitViewport(box)}
+  if(++repeats<3){requestAnimationFrame(settle);return}
+  resizeCanvasQueued=false;
+  if(document.hidden)return;
+  if(!editing()&&!fitting){
+   resizeCanvas();layoutHUD();
+   if(gameStarted&&pfpBooted&&!departing)renderWorld()
+  }
+ };
+ requestAnimationFrame(settle)
+}
+function afterKeyboard(){
+ const epoch=++viewEpoch;
+ scheduleCanvasResize();
+ if(!editing())recoverVisibleAudio();
+ setTimeout(()=>{if(epoch===viewEpoch&&!document.hidden){scheduleCanvasResize();recoverVisibleAudio()}},360)
+}
+document.addEventListener('focusin',()=>{if(editing()){releaseInputs();scheduleCanvasResize()}});
+document.addEventListener('focusout',afterKeyboard);
+for(const type of ['resize','pageshow','focus','orientationchange'])window.addEventListener(type,scheduleCanvasResize,{passive:true});
+for(const type of ['resize','scroll','scrollend'])window.visualViewport?.addEventListener(type,scheduleCanvasResize,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(scheduleCanvasResize).observe(canvas);
+for(const c of [canvas,nameCanvas]){
+ c.addEventListener('contextlost',e=>{e.preventDefault();releaseInputs()});
+ c.addEventListener('contextrestored',scheduleCanvasResize)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function screenToWorld(sx, sy) {
   const zoom = state.settings.camZoom || 1.0;
@@ -8463,7 +8871,7 @@ function heroBody(o,f,pose,flash,s,ctx=heroCanvas,preview=null){
  const kx=cos(angle),ky=sin(angle);
  const lean=kickNow?-thrust*4:name==='dash'?5:name==='hurt'?-4:run?1.6:3*thrust;
  const jump=name==='jump'||kickNow&&skill==='diable_jambe',lift=kickNow&&skill==='diable_jambe'?6*thrust:0;
- const item=fishRun||digging?null:current(),g=grid(ctx);
+ const item=fishRun||digging?null:state.receipt?.temp&&extraDialog?{type:'held',key:state.receipt.key}:current(),g=grid(ctx);
  ctx.save();ctx.translate(0,8);ctx.scale(flip?-s:s,s);
  if(name==='spawn'){ctx.globalAlpha=.25+.75*t;ring(0,0,24*(1-t)+6,honey,.4,5);ctx.translate(0,-Q((1-t)*14))}
  if(name==='stun')for(let j=0;j<3;j++)twinkle(cos(clock*8+j*2.09)*10,-36+sin(clock*8+j*2.09)*3,2,honey);
@@ -9306,6 +9714,7 @@ function renderWorld() {
   const W = canvas.width, H = canvas.height;
   const nowSec = performance.now() / 1000;
   bossNameLabels.length = 0;
+  ctx.setTransform(1,0,0,1,0,0);
   ctx.imageSmoothingEnabled = false;
   if(cameraAngle){
     ctx.save();ctx.fillStyle='#3bb4c1';ctx.fillRect(0,0,W,H);ctx.restore()
@@ -9588,7 +9997,7 @@ function triggerInteract() {
   else if (nearObj.kind === 'fruit') {
     const fid = nearObj.data.fruitId;
     const i=worldFruits.indexOf(nearObj.data);nearObj=null;
-    if(i<0)return;const [picked]=worldFruits.splice(i,1);
+    if(i<0)return;const picked=worldFruits[i];
     holdPhysicalFruit(fid,picked.id);
   } else if (nearObj.kind === 'trade') sitAtTradeTable(nearObj.data);
 }
@@ -9680,7 +10089,7 @@ window.addEventListener('keyup',e=>{
 });
 window.addEventListener('keydown',e=>{
  const code=e.code,s=state.settings;
- if(el('atelier')?.open)return;
+ if(extraDialog||el('atelier')?.open)return;
  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
  if(remap){
   e.preventDefault();
@@ -9854,9 +10263,9 @@ function releaseInputs(){
 function orientationReset(){releaseInputs();scheduleCanvasResize();if(gameStarted&&!conflict)writeSave()}
 if(screen.orientation?.addEventListener)screen.orientation.addEventListener('change',orientationReset);
 else window.addEventListener('orientationchange',orientationReset);
-window.addEventListener('touchcancel',()=>{if(joy.active||aiming||strikePointer!=null||camPointerId!=null)releaseInputs()},{passive:true});
+window.addEventListener('touchcancel',()=>{releaseInputs()},{passive:true});
 document.addEventListener('freeze',()=>{releaseInputs();if(gameStarted)writeSave()});
-window.addEventListener('pagehide',()=>{releaseInputs();if(gameStarted&&!document.hidden)writeSave()});
+window.addEventListener('pagehide',()=>{releaseInputs();unlockAudio.done=false;MusicPlayer.play(null);if(gameStarted&&!document.hidden)writeSave()});
 joyZone.addEventListener('lostpointercapture',resetJoy);
 canvas.addEventListener('lostpointercapture',e=>{finishGesture(e.pointerId,true);if(camPointerId===e.pointerId)camPointerId=null});
 for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{
@@ -9879,7 +10288,7 @@ function wireSkill(btn,sk,locked){
  });
 
 
- btn.addEventListener('lostpointercapture',e=>{if(btn.isConnected)finishGesture(e.pointerId,true)});
+ btn.addEventListener('lostpointercapture',e=>{finishGesture(e.pointerId,true)});
  btn.addEventListener('click',e=>{if(e.detail===0&&e.pointerType!=='touch'&&e.pointerType!=='mouse'){beginGesture('enter',sk.key);finishGesture('enter',false)}})
 }
 
@@ -9935,16 +10344,32 @@ function updateRaceHUD(){
 }
 
 function updateAccountUI(){
-  const st=document.getElementById('account-state'); if(st) st.textContent=currentAccount?vi('Đang đăng nhập: ','Signed in as ')+currentAccount:vi('Chưa đăng nhập','Signed out');
+  el('transferGuest').hidden=!canMove();
+  el('otherGuest').hidden=!hasOtherGuest();
+  if(redirectUser){el('account-user').value=redirectUser;setAccountMessage('Đăng nhập '+redirectUser+' để tiếp tục Guest đã chuyển.')}
+  const st=document.getElementById('account-state'); if(st) st.textContent=currentAccount.startsWith('@')?(redirectUser?'Đã chuyển • '+redirectUser:'Guest • '+state.nick+' • Lv '+state.level):currentAccount?vi('Trên máy • ','On device • ')+currentAccount:vi('Chưa đăng nhập','Signed out');
   const rl=document.getElementById('race-label'); if(rl) rl.textContent=vi('Tộc: ','Race • ')+(currentAccount?raceName(state.race):'—');
   const rp=document.getElementById('race-perk'); if(rp) rp.textContent=(!currentAccount?'Tộc được chọn ngẫu nhiên khi tạo tài khoản.':racePerkText(state.race));
   updateRaceHUD();
   updateMainMenuLanguage();
 
-  const play=document.getElementById('menu-play'); if(play) {play.disabled=!currentAccount;play.style.opacity=currentAccount?'1':'.45';play.title=currentAccount?'':'Đăng nhập trước khi chơi';}
+  const play=document.getElementById('menu-play'); if(play) {play.disabled=!currentAccount||!saveReady;play.style.opacity=currentAccount?'1':'.45';play.title=currentAccount?'':'Đăng nhập trước khi chơi';}
 }
 
-function localVoyage(){if(profileAccess.pending)return;currentAccount='@local';storage.setItem('pfp_v3_local','1');loadSave();applyRaceDefaults();writeSave();updateAccountUI();applyStaticLocalization();closeMenuUtility()}
+function localVoyage(other=false){
+ if(profileAccess.pending||gameStarted)return;
+ const main=guestSlot();currentAccount=other?(main==='@local'?'@legacy':'@local'):main;
+ let ok=loadSave();
+ if(!ok&&redirectUser&&confirm('Guest đã chuyển sang '+redirectUser+'. Tạo Guest mới từ cấp 1? Tài khoản đã chuyển vẫn được giữ.')){
+  if(!checkpoint(activeSaveKey()+'_moved8',lastStored))return;
+  const marker=lastStored;
+  if(localStorage.getItem(activeSaveKey())!==marker)return staleTab();
+  redirectUser='';saveReady=true;applyRaceDefaults();ok=safeCommit();
+  if(!ok)loadSave()
+ }
+ if(ok){applyRaceDefaults();writeSave();closeMenuUtility();el('save-status').hidden=true}
+ updateAccountUI();applyStaticLocalization()
+}
 function loginAccount(){return profileAccess(false)}
 function registerAccount(){return profileAccess(true)}
 const GAME_REDEEM_CODES = {
@@ -9955,7 +10380,7 @@ function redeemGameCode(){
   const input=document.getElementById('redeem-code-input'), msg=document.getElementById('redeem-code-message');
   const code=(input?.value||'').trim().toUpperCase();
   const say=(text,ok=false)=>{if(msg){msg.textContent=text;msg.style.color=ok?'#86efac':'#fca5a5';}};
-  if(!currentAccount){say('Đăng nhập trước khi nhập mã.');return;}
+  if(!saveReady||!currentAccount){say('Đăng nhập trước khi nhập mã.');return;}
   if(!code){say(vi('Nhập mã trước đã.','Enter a code first.'));return;}
   state.redeemedCodes ||= [];
   if(state.redeemedCodes.includes(code)){say(vi('Mã này đã được dùng trên tài khoản.','Code already used.'));return;}
@@ -9974,6 +10399,7 @@ function redeemGameCode(){
 
 
 function enterGame(resuming=false) {
+  if(!saveReady)return openMenuUtility("account");
   if(!pfpBooted||departing||profileAccess.pending)return;Dock.lock();
   if(!currentAccount){setAccountMessage('Đăng nhập hoặc tạo tài khoản trước khi chơi.');return;}
   if(!resuming){unlockAudio();SoundFX.uiOpen()}
@@ -9985,6 +10411,7 @@ function enterGame(resuming=false) {
   const menu = document.getElementById('main-menu');
   menu.classList.add('hidden');
   addChatMsg('System', state.settings.lang === 'vi' ? 'Chào thuyền trưởng! Hành trình bắt đầu.' : 'Welcome, Captain! Your voyage begins.', '#fde047');
+  resolveDialog();
 }
 let worldMapState = { minX:0,minY:0,width:1,height:1,zoom:1,panX:0,panY:0,svg:null,drag:false,lastX:0,lastY:0,pinch:0 };
 function renderWorldMapView() {
@@ -10044,9 +10471,9 @@ function showMenuPanel(which) {
   const content = document.getElementById('menu-extra-content');
   const vi = state.settings.lang === 'vi';
   const data = {
-    guide: [vi ? 'Cách chơi' : 'How to play', vi
-      ? 'Di chuyển bằng cần trái hoặc phím hướng. Giữ chuột trái để đánh, kéo chuột phải để xoay. Đến gần NPC và bấm '+keyText('interact')+'. Xem và đổi phím trong Cài đặt.'
-      : 'Use the joystick or arrows to move. Hold left mouse to attack, drag right to rotate. Approach an NPC and press '+keyText('interact')+'. View or change bindings in Settings.'],
+    guide:[vi?'Cách chơi':'How to play',controlHelp(vi)],
+
+
     world: [vi ? 'Bản đồ hành trình' : 'Voyage guide', vi
       ? '<b>East Blue:</b> Dawn – Goat – Shells – Orange – Gecko – Baratie – Conomi – Loguetown. Mở bảng chức năng → Bản đồ thế giới để xem vị trí và tọa độ chính xác của toàn bộ đảo. Mỗi đảo có khu vực quái và cấp đề xuất riêng.'
       : '<b>East Blue:</b> Dawn – Goat – Shells – Orange – Gecko – Baratie – Conomi – Loguetown. Every island has its own landmarks, zones and enemies. Check the level range on each island banner before sailing onward.'],
@@ -10055,7 +10482,7 @@ function showMenuPanel(which) {
       : 'A pixel action-adventure inspired by pirate worlds. Explore islands, hunt bosses, discover Devil Fruits, collect gear and build your own voyage. Progress is saved on this device.']
   };
   title.textContent = data[which][0]; content.innerHTML = data[which][1] + (which==='about'?'        <div class="audio-source mt-2 text-[8px] sm:text-[9px] text-slate-500 leading-snug">Âm thanh và nhạc: Kenney.nl, Juhani Junkala (JRPG Music Packs), rubberduck, SketchMan3, jasinski, transitking, Peludo, kurt (CC0) &middot; "Fantasy SFX Pack Vol 1" by JC Sounds (CC BY 4.0) &middot; Nature Sounds Pack</div>\n':'');
-  if(which==='guide')content.innerHTML+=vi?'<br><br><b>Săn trùm</b> • Lướt khi viền đỏ sắp đầy. Phản công lúc trùm sơ hở. Nhận thư ở NPC nhiệm vụ và chạm la bàn để xem chi tiết. Thợ rèn ở đông bắc làng Dawn, Shells, Baratie và Loguetown. Học Bá Vương tại Goat hoặc Gecko từ cấp 220 ('+keyText('crown')+').':'<br><br>Dash as the red warning fills. Strike during recovery. Ask a quest giver for a dispatch. Find the smith northeast of Dawn, Shells, Baratie or Loguetown. Unlock Conqueror’s Haki ('+keyText('crown')+') at Goat or Gecko at level 220.';
+  if(which==='guide')content.innerHTML+=vi?'<br><br><b>Săn trùm</b> • Lướt khi viền đỏ sắp đầy. Phản công lúc trùm sơ hở. Nhận thư ở NPC nhiệm vụ và chạm la bàn để xem chi tiết. Thợ rèn ở đông bắc làng Dawn, Shells, Baratie và Loguetown. Học Bá Vương tại Goat hoặc Gecko từ cấp 220 ('+(touchGuide()?'Haki':keyText('crown'))+').':'<br><br>Dash as the red warning fills. Strike during recovery. Ask a quest giver for a dispatch. Find the smith northeast of Dawn, Shells, Baratie or Loguetown. Unlock Conqueror’s Haki ('+(touchGuide()?'Haki':keyText('crown'))+') at Goat or Gecko at level 220.';
   panel.classList.remove('hidden');
 }
 function hideMenuPanel() { document.getElementById('menu-extra-panel').classList.add('hidden'); }
@@ -10428,7 +10855,7 @@ function commission(o){
   ['deliver','boat_'+next.id,vi('Giao thư • Thợ thuyền ','Deliver to shipwright • ')+next.id,NPCS.find(n=>n.id==='boat_'+next.id),1]
  ];
  const [event,key,label,target,req]=actions[save.step]||['done','',vi('Đã giao thư','Delivered'),o,1];
- return {route:true,islandId:o.id,nameVi:title,nameEn:title,step:save.step,cur:save.count,event,key,label,target:target||o,req,rewExp:boss.exp*5,rewBeli:Math.round(boss.beli*1.25)}
+ return {route:true,islandId:o.id,nameVi:title,nameEn:title,step:save.step,cur:save.count,event,key,label,target:target||o,req,rewExp:questXP(boss.exp*5,o),rewBeli:Math.round(boss.beli*1.25)}
 }
 function routeEvent(kind,key,origin){
  const q=activeQuest;
@@ -10599,7 +11026,7 @@ function trimNotices(){
  }
 }
 
-// World save v7. Inventory v3 remains the sole source of equipment.
+// World save v8. Inventory v3 remains the sole source of equipment.
 const VERSION=RELEASE.saveSchema, GAME='Pixel Fruit Piece',isMap=o=>!!o&&typeof o==='object'&&!Array.isArray(o),
  intIn=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max,
  range=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b,clean=(n,a,b)=>Math.floor(bounded(n,a,b)),
@@ -10610,7 +11037,8 @@ function safeKey(k,v){
  return v
 }
 function validSave(p,strict){
- if(!isMap(p)||!intIn(p.level,1,400)||!intIn(p.beli)||p.version!=null&&![3,4,5,6,7].includes(p.version))return false;
+ if(!isMap(p)||!intIn(p.level,1,400)||!intIn(p.beli)||p.version!=null&&![3,4,5,6,7,8].includes(p.version))return false;
+ if(p.version===8&&!validEconomy(p))return false;
  if(p.inventoryVersion===3){
   if(!isMap(p.pack)||!Array.isArray(p.bar))return false;
   if(!p.pack['melee:combat']&&p.version>=4)return false;
@@ -10690,7 +11118,7 @@ function restoreFighter(e,v){
 function snapshot(){
  if(player.activeBoat)state.hulls[player.activeBoat.type]=player.activeBoat.hp;
  const e=seaBeast;
- const data={...state,version:VERSION,position:voyagePosition(),quest:activeQuest?.route?{route:true,islandId:activeQuest.islandId}:activeQuest,drops:worldFruits.filter(o=>!o.wild),skillTimers:Object.fromEntries([...skillBank].map(([id,row])=>[id,{...row}])),revision,
+ const data={...state,version:VERSION,position:voyagePosition(),quest:activeQuest?.route?{route:true,islandId:activeQuest.islandId}:activeQuest,savedWith:RELEASE.version,drops:worldFruits.map(x=>({...x})),skillTimers:Object.fromEntries([...skillBank].map(([id,row])=>[id,{...row}])),revision,
  vitals:{hp:bounded(player.hp,0,player.maxHp),en:bounded(player.en,0,player.maxEn),stun:player.stun||0,ken:player.kenDodges,kenTime:player.kenTimer,evade:bounded(evade.ready-clockSim),attack:basicReady,drain:seaDamageTick,cd:Object.fromEntries(sharedTimers.map(k=>[k,player.cooldowns[k]]))},
  ocean:e?{...fighterSave(e),kind:e.kind,maxHp:e.maxHp,age:e.age,damage:e.damage,rewardExp:e.rewardExp,rewardBeli:e.rewardBeli}:null,drift:flotsam,
  fleet:spawnedBoats.filter(b=>b!==player.activeBoat&&b.hp>0).map(({type,x,y,angle,hp})=>({type,x,y,angle,hp})),roster:enemies.filter(e=>!e.dummy).map(fighterSave)};
@@ -11002,16 +11430,18 @@ function portPanel(o,b){
  }
  b.prepend(head)
 }
-function odds(n=state.pity){
- if(n>=24)return [0,0,0,0,96,4];
- const boost=Math.max(0,n-9);return [32-boost,26,18,12,8+boost,4]
-}
+function odds(){return tiers.map(g=>parseFloat(groupOdds(g)))}
 function pityPanel(){
- const node=el('pityLine');if(!node)return;
- const n=state.pity;
- node.textContent=vi('Bảo hiểm ','Pity ')+n+'/25 · '+(n>=24?vi('Chắc chắn Huyền thoại+','Legendary+ guaranteed'):vi('Tăng từ lượt 11','Boost from roll 11')+' · +'+Math.max(0,n-9)+'%');
- if(state.receipt)node.textContent+=' · '+vi('Kế tiếp','Next roll');
- document.querySelectorAll('.chance b').forEach((b,j)=>b.textContent=odds()[j]+'%')
+ const node=el('pityLine');if(node)node.textContent=vi('Tỉ lệ cố định • Trái trùng chỉ được ăn hoặc thả','Fixed odds • Eat or drop duplicates')
+
+
+
+
+
+
+
+
+
 }
 
 
@@ -11107,7 +11537,7 @@ const contracts=[
  [5,'sea','Giải vây nhà hàng','Break the blockade',1],[5,'give','Bếp cần cá tráp','Bream for dinner',2,'Bream'],
  [6,'escort','Dẫn đường qua vườn quýt','Orchard guide',1],[6,'elite','Đội săn thủy quái','Reef hunters',1],
  [7,'defend','Bức điện cuối','Last transmission',3],[7,'sea','Bóng lớn dưới cảng','Leviathan',1,'beast']
-].map(([j,type,nameVi,nameEn,n,key],id)=>({j,id,type,nameVi,nameEn,n,key,o:ISLANDS[j],xp:ISLANDS[j].mobs[1].exp*(type==='give'?2:4),cash:ISLANDS[j].mobs[1].beli*4+200}));
+].map(([j,type,nameVi,nameEn,n,key],id)=>({j,id,type,nameVi,nameEn,n,key,o:ISLANDS[j],xp:questXP(ISLANDS[j].mobs[1].exp*(type==='give'?2:4),ISLANDS[j]),cash:ISLANDS[j].mobs[1].beli*4+200}));
 const giver=o=>NPCS.find(n=>n.type==='quest'&&n.islandId===o.id);
 function missionText(c){
  return ({fish:vi('Câu cá tại cầu cảng','Catch fish at the pier'),scan:vi('Đến từng dấu sáng','Follow the beacons'),escort:vi('Đi sát người đưa tin và đánh chặn','Stay close and protect the courier'),defend:vi('Hạ từng đợt, giữ trạm còn HP','Defeat waves before the post falls'),elite:vi('Hạ tinh anh có dấu sáng','Defeat the marked elite'),give:vi('Nộp tại NPC nhiệm vụ • ','Give the quest giver • ')+materialTitle(c.key||''),fresh:vi('Nhặt vải từ Mèo Đen sau khi nhận','Get new cloth drops from Black Cats'),deliver:vi('Gặp thợ thuyền đảo Gecko','Visit Gecko shipwright'),cache:vi('Mở rương phía nam đảo','Open a southern chest'),sea:c.key?vi('Hạ Hải thú','Defeat a sea beast'):vi('Thắng trận trên biển','Win a sea battle')})[c.type]
@@ -11119,10 +11549,11 @@ function missionBoard(o,b){
   body.append(tag('b','',locName(c)),tag('p','',missionText(c)+' · '+(done?c.n:missionProgress(c))+'/'+c.n),tag('small','',xpGain(c.xp)+' EXP • '+Math.round(c.cash*1.22)+' Beli'));
   const act=btn(done?'✓':locked?c.type==='fish'?vi('Cần câu','Rod'):'Lv '+o.minLv:active?c.type==='give'?vi('Giao','Deliver'):vi('Hủy','Cancel'):vi('Nhận','Take'),()=>{
    if(!inMenu()||activeNpcModal!==giver(o)||state.missions[c.id]||locked||distance(player,giver(o))>96)return;
+   if(active&&state.mission?.id!==c.id)return;
    if(active&&c.type==='give'){
     if(missionProgress(c)<c.n)return toast(vi('Thiếu vật phẩm','Missing goods'));
     if(!confirm(vi('Nộp ','Give ')+c.n+' × '+materialTitle(c.key)+'?'))return;
-    const i=state.pack['mat:'+c.key];if((i.n-=c.n)===0)delete state.pack[i.id];finishContract(c)
+    const i=state.pack['mat:'+c.key];if((i.n-=c.n)===0)delete state.pack[i.id];finishContract(c,true)
    }else if(active)cancelContract();
    else{
     if(state.mission&&!confirm(vi('Hủy việc đang theo dõi?','Abandon active contract?')))return;
@@ -11208,8 +11639,9 @@ function missionEvent(type,data){
  if(++m.n>=c.n)return finishContract(c);
  normalizeMission();writeSave()
 }
-function finishContract(c){
- if(state.mission?.id!==c.id||state.missions[c.id])return;
+function finishContract(c,paid=false){
+ if(state.mission?.id!==c.id||state.missions[c.id])return; 
+ if(contracts[c.id]!==c||(c.type==='give'?!paid:c.type==='escort'?!(state.mission.time>=20):!(state.mission.n>=c.n)))return;
  state.missions[c.id]=true;cancelContract();countUp('mission');completeTrip();SoundFX.questComplete();toast('✓ '+locName(c),'unlock');rewardPlayer(c.xp,c.cash)
 }
 
@@ -11334,8 +11766,8 @@ function savePanel(root){
    if(raw.length>5000000)return fail();const doc=JSON.parse(raw,safeKey);
    const legacy=doc.inventoryVersion===3&&!doc.version&&doc.overhaul===1;
    if(doc.stockFruits!=null&&!Array.isArray(doc.stockFruits))return fail();if(!backup&&legacy&&('game' in doc||'data' in doc))return fail();
-   if(!backup&&!legacy&&(doc.game!==GAME||![3,4,5,6,7].includes(doc.version)||!isMap(doc.data)||doc.version!==(doc.data.version??3)||!Number.isFinite(Date.parse(doc.date))))return fail();
-   const p=backup||legacy?doc:doc.data;if(!validSave(p,true))return fail();
+   if(!backup&&!legacy&&(doc.game!==GAME||![3,4,5,6,7,8].includes(doc.version)||!isMap(doc.data)||doc.version!==(doc.data.version??3)||!Number.isFinite(Date.parse(doc.date))))return fail();
+   const p=backup||legacy?doc:doc.data;if(p?.version===7)repairOptional(p);if(!validSave(p,true))return fail();
    if(p.accountName==='admin')return fail();
    const fruit=Object.values(p.pack).find(i=>i.type==='fruit');
    preview.replaceChildren(tag('b','','Lv '+p.level+'  ·  '+p.beli+' Beli  ·  '+(fruit?itemName(fruit):vi('Chưa có trái','No fruit'))),
@@ -11343,6 +11775,7 @@ function savePanel(root){
    preview.append(btn(vi('Xác nhận ghi đè','Confirm overwrite'),()=>{
     if(!preview.isConnected||!confirm(vi('Thay tiến trình hiện tại bằng bản này?','Replace current progress?')))return;
     if(conflict||storage.getItem(activeSaveKey())!==lastStored)return staleTab();
+    if(state.receipt){preview.replaceChildren(tag('p','','Giải quyết lượt quay đã trả phí trước khi nhập save.'));return}
     if(!applyImport(p)){preview.replaceChildren(tag('p','',vi('Không nhập được. Kiểm tra dung lượng và bản sao lưu.','Import failed. Check storage and backup.')));return}
     closeAllModals();applyStaticLocalization();syncSettingsUI();setLockPov(state.settings.lockPov,true);resizeCanvas();refreshHUD();if(!conflict&&!storage.volatile.has(activeSaveKey()))el('save-status').hidden=true;
     soundOne('confirmation_004','ui');toast(vi('Đã nhập bản lưu','Save imported'))
@@ -11356,8 +11789,15 @@ function savePanel(root){
   a.download='PixelFruitPiece-Lv'+state.level+'.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   soundOne('bookFlip2','ui');preview.replaceChildren(tag('p','',vi('Đã yêu cầu tải JSON. Hãy kiểm tra tệp trên máy.','Download requested. Check your files.')))
  }),btn(vi('Nhập JSON','Import JSON'),()=>{input.value='';input.click()}),input);
- for(const [suffix,v,en] of [['_update','Trước cập nhật','Before update'],['_migration','Trước chuyển dữ liệu','Before migration'],['_grand6','Visual Polish','Visual Polish'],['_before_grand','Trước Grand Line','Before Grand Line'],['_before_pirate','Trước bản Hải tặc','Before Pirate update'],['_restore','Trước lần nhập','Before import'],['_before_world','Trước nâng cấp','Before update']]){
-  const raw=storage.getItem(activeSaveKey()+suffix)||storage.getItem(legacySaveKey()+suffix);if(raw)tools.append(btn(vi(v,en),()=>offer(raw,true)))
+ if(!saveReady&&!redirectUser&&lastStored){
+  tools.append(btn(vi('Tải dữ liệu cứu hộ','Download rescue copy'),()=>{
+   const a=tag('a');a.href=URL.createObjectURL(new Blob([lastStored],{type:'text/plain;charset=utf-8'}));a.download='PFP-rescue.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+  }),btn(vi('Thử đọc lại','Retry'),()=>{
+   if(loadSave()){applyRaceDefaults();updateAccountUI();applyStaticLocalization();refreshHUD();closeAllModals()}
+  }))
+ }
+  for(const [suffix,v,en] of [['_raw8','Trước 1.0.2','Before 1.0.2'],['_update','Trước cập nhật','Before update'],['_migration','Trước chuyển dữ liệu','Before migration'],['_grand6','Visual Polish','Visual Polish'],['_before_grand','Trước Grand Line','Before Grand Line'],['_before_pirate','Trước bản Hải tặc','Before Pirate update'],['_restore','Trước lần nhập','Before import'],['_before_world','Trước nâng cấp','Before update']]){
+  const raw=storage.getItem(activeSaveKey()+suffix)||storage.getItem(legacySaveKey()+suffix);if(raw&&!redirectUser&&!storage.getItem(activeSaveKey()+"_moved8"))tools.append(btn(vi(v,en),()=>offer(raw,true)))
  }
  root.append(tag('h3','','Lv '+state.level+' · '+state.beli+' Beli · Save '+VERSION),tools,preview,
  tag('p','',vi('Lưu trên trình duyệt này. Xuất JSON trước khi chuyển thiết bị hoặc đổi tên file game.','Stored in this browser. Export JSON before changing devices or renaming the game.')),
@@ -11529,7 +11969,7 @@ function huntDef(h){
  if(!m)return;
  const title=sea?(h.type==='beast'?vi('Hải thú','Sea beast'):vi('Tàu cướp biển','Pirate ship')):elite?vi('Tinh anh có hào quang','Elite with aura'):locName(m);
  const n=sea||elite||boss?1:(h.long?6:3)+(h.cycle+ISLANDS.indexOf(o))%3;
- return {title,n,sea,m,xp:Math.round(m.exp*(boss?1.3:elite?4:sea?3:n*(h.long?.75:.60))),cash:Math.ceil(m.beli*(h.long?.53:.28)),mat:sea?(h.type==='beast'?'Sea Beast Scale':'Gunpowder'):m.mat}
+ return {title,n,sea,m,xp:questXP(Math.round(m.exp*(boss?1.3:elite?4:sea?3:n*(h.long?.75:.60))),o),cash:Math.ceil(m.beli*(h.long?.53:.28)),mat:sea?(h.type==='beast'?'Sea Beast Scale':'Gunpowder'):m.mat}
 }
 function offers(o){
  if(state.level<o.minLv||state.level>o.maxLv+30)return [];
@@ -11687,7 +12127,7 @@ function detailsStats(){
 }
 function hint(k){
  if(state.tips[k]||state.settings.tipsOn===false)return;state.tips[k]=true;
- const msg={sword:vi('Giữ chuột trái hoặc nút đánh để nối đòn.','Hold left mouse or Attack to chain hits.'),fruit:vi('Vào Túi để ăn, cất hoặc khóa trái.','Use the bag to eat, store or lock fruit.'),haki:vi('Xem phím và mốc tu luyện trong mục Haki.','Check Haki for keys and milestones.'),craft:vi('Chọn món để xem nguồn nguyên liệu.','Select a recipe to see material sources.'),forge:vi('Rèn tối đa +5. Không mất đồ.','Forge up to +5. Gear is safe.'),boat:vi('Xuống bến phía nam để lên thuyền.','Board at the southern pier.'),hunt:vi('Lĩnh thưởng truy nã trong Nhiệm vụ.','Claim bounties under Quests.'),map:vi('Túi → Đặc biệt → Mở bản đồ.','Bag → Special → Open chart.')};
+ const msg={sword:touchGuide()?vi('Giữ nút đánh để nối đòn.','Hold Attack to chain hits.'):vi('Giữ chuột trái hoặc nút đánh để nối đòn.','Hold left mouse or Attack to chain hits.'),fruit:vi('Vào Túi để ăn, cất hoặc khóa trái.','Use the bag to eat, store or lock fruit.'),haki:vi('Xem phím và mốc tu luyện trong mục Haki.','Check Haki for keys and milestones.'),craft:vi('Chọn món để xem nguồn nguyên liệu.','Select a recipe to see material sources.'),forge:vi('Rèn tối đa +5. Không mất đồ.','Forge up to +5. Gear is safe.'),boat:vi('Xuống bến phía nam để lên thuyền.','Board at the southern pier.'),hunt:vi('Lĩnh thưởng truy nã trong Nhiệm vụ.','Claim bounties under Quests.'),map:vi('Túi → Đặc biệt → Mở bản đồ.','Bag → Special → Open chart.')};
  toast(msg[k],'unlock')
 }
 function pinNav(k){state.nav=k;writeSave();closeAllModals()}
@@ -11761,7 +12201,7 @@ function gameLoop(now) {
    gameLoop.playAt=now
   }
   if(document.hidden||departing||!pfpBooted)return;
-  previewTick(now);
+  previewTick(now);if(gameStarted&&state.receipt?.temp&&!inMenu())resolveDialog();
   if(!gameStarted){gameLoop.title?.(now);return}
   gameLoop.title=null;
   if (!lastTime) { lastTime = now; lastFrameRender = now; }
@@ -11789,7 +12229,7 @@ function gameLoop(now) {
   if(now-(gameLoop.ui||0)>160){gameLoop.ui=now;beltCooldowns()}
   if(now-(gameLoop.npc||0)>500){gameLoop.npc=now;refreshNpcRealtimeClock()}
   if(inMenu()){SoundFX.ambientUpdate(dt);return}
-  if(now>=gameLoop.nextFruit){gameLoop.nextFruit=now+180000;spawnWildFruit()}
+  if(now>=gameLoop.nextFruit){gameLoop.nextFruit=now+1000;spawnWildFruit()}
   updateSimulation(dt);
   if(freezeView>0&&gameLoop.paused){freezeView=bounded(freezeView-dt);gameLoop.paused=freezeView>0}
   else{renderWorld();gameLoop.paused=freezeView>0}
@@ -11976,7 +12416,7 @@ const Dock=(()=>{
   if(working||!available||staged!==available.build)return;
   working=true;say(lang('Đang xác nhận và sao lưu…','Verifying and backing up…'));
   try{
-   if(state.receipt){working=false;say(lang('Hãy mở lại quầy quay trái và xác nhận kết quả trước khi cập nhật.','Confirm the last roll at the fruit market before updating.'),true);return}
+   if(state.receipt){working=false;say(lang('Giải quyết trái tạm hoặc xác nhận kết quả ở quầy quay trước khi cập nhật.','Confirm the last roll at the fruit market before updating.'),true);return}
    if(!safe())throw Error('busy');
    if(!sw?.controller)throw Error('worker');
    const token=await call('trial',staged);
@@ -12000,12 +12440,17 @@ const Dock=(()=>{
    mode(input);paint();
    if(pfpTrial&&web){
     if(!saveReady||!validSave(snapshot(),true)||conflict||!sw?.controller||pfpBroken||localStorage.getItem(activeSaveKey())!==lastStored)throw Error('save');
+    const before=await call('status');
+    const sourceVersion=({'2026121801':'1.0.0','2026121802':'1.0.1'})[before.live];
+    const sourceKey=activeSaveKey()+'_meta8',meta=localStorage.getItem(sourceKey);
+    if(sourceVersion&&meta)backupOrStop(sourceKey,JSON.stringify({...JSON.parse(meta),version:sourceVersion,build:before.live}));
     if(resumePlay){refreshHUD();renderWorld()}
     await call('confirm',RELEASE.build,pfpTrial);
     history.replaceState(null,'','./');sessionStorage.removeItem('pfp_trial_account')
    }
    pfpBooted=true;clearTimeout(pfpTimeout);el('bootPfp').remove();
-   if(pfpTrial){writeSave();if(resumePlay&&state.created)enterGame(true)}
+   if(redirectUser)openMenuUtility("account");
+   if(pfpTrial){if(!safeCommit()){saveReady=false;saveNotice("Chưa thể ghi bản mới. Save cũ vẫn còn. Kiểm tra bộ nhớ rồi tải lại.");return}showMigrationNotice();if(resumePlay&&state.created)enterGame(true)}
    if(web){
     if(sw&&sw.controller)try{const s=await call('status');offline=s.ready&&s.live===RELEASE.build;staged=s.staged||'';paint();if(offline&&pfpTrial&&gameStarted)toast(lang('Đã cập nhật • ','Updated • ')+RELEASE.version)}catch{}
     check()
@@ -12026,7 +12471,8 @@ const Dock=(()=>{
 })();
 
 window.onload = function () {
-  currentAccount=storage.getItem('pfp_v3_local')==='1'?'@local':(storage.getItem('pfp_account_save_@local_player7')||storage.getItem('pfp_account_save_@local_grand6'))?'@local':(storage.getItem('pfp_v8_organic_save_player7')||storage.getItem('pfp_v8_organic_save')||storage.getItem('pfp_v8_organic_save_grand6'))?'@legacy':'@local';
+  try{recoverMove()}catch{pfpRecovery();el('loadLine').textContent='Hãy kiểm tra dung lượng rồi tải lại để hoàn tất chuyển Guest.';return}
+  currentAccount=guestSlot();
   Dock.resumeAccount();el('accountVersion').textContent=RELEASE.version;
   el('loadLine').textContent='Đang dựng thế giới và đọc hồ sơ…';
   buildWorldObjects();buildSolids();placeCaches();setupWorld();
@@ -12044,8 +12490,8 @@ window.onload = function () {
   gameLoop.title=Spring.menu();gameLoop.title(0);
 
   if(activeQuest?.route)activeQuest=commission(ISLANDS.find(o=>o.id===activeQuest.islandId));
-  spawnWildFruit();
-  gameLoop.nextFruit=performance.now()+180000;
+  gameLoop.nextFruit=0;
+
 
   applyStaticLocalization();
   updateMainMenuLanguage();

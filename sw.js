@@ -1,3 +1,4 @@
+// Pixel Fruit Piece 1.0.2 • protocol 1 • keep the prior verified cache during migration.
 const types={'index.html':/text\/html/i,'manifest.webmanifest':/(manifest\+json|application\/json|octet-stream)/i,'sw.js':/javascript/i,
  ...Object.fromEntries(['favicon','icon-192','icon-512','icon-maskable','apple-touch-icon'].map(n=>[n+'.png',/image\/png/i]))};
 const releaseFiles=Object.keys(types);
@@ -80,7 +81,7 @@ async function stage(m,report=()=>{}){
  }
  await embedded(m,c);
  await c.put(base+'version.json',Response.json(m));
- if(!await complete(m.build))throw Error('incomplete');
+ if(!await complete(m.build,true))throw Error('incomplete');
  if(!old)await setStatus({live:m.build,prior:s.prior});
  else await setStatus({...s,staged:m.build,trial:null});
 }
