@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "build": "2026121801",
+  "version": "1.0.1",
+  "build": "2026121802",
   "date": "2026-12-18",
   "saveSchema": 7,
   "compatibility": {
@@ -9,21 +9,21 @@
   },
   "notes": {
     "vi": {
-      "new": "Cài game, chơi offline, tải trước bản mới và chuyển nhân vật bằng JSON.",
+      "new": "Nút Thử âm thanh trong Cài đặt phát hai nốt để kiểm tra loa.",
       "balance": "Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.",
-      "fixes": "Kiểm tra backup, chặn cập nhật khi đang chiến đấu và nhả điều khiển khi đổi ứng dụng."
+      "fixes": "Thử mở lại âm thanh khi nhấc tay, khi quay lại từ ứng dụng khác và khi trình duyệt đóng phiên âm thanh."
     },
     "en": {
-      "new": "Install the game, play offline, preload updates and transfer a captain via JSON.",
+      "new": "Test sound in Settings plays two notes to check audio output.",
       "balance": "EXP, Beli, damage and fruit odds are unchanged.",
-      "fixes": "Verified backups, safe update gates and input release when switching apps."
+      "fixes": "Retry audio on touch release, app return and closed browser audio contexts."
     }
   },
   "resources": [
     {
       "path": "index.html",
-      "bytes": 6546264,
-      "sha256": "987219a9049e19b2a41fd60797b01ee2178c52b993ed5f0535b97dc2f3a382f6"
+      "bytes": 6549524,
+      "sha256": "cadf479822947f3987307df399356ed9f58506ade97f14006c36288952d48ad3"
     },
     {
       "path": "manifest.webmanifest",

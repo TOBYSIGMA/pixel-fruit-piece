@@ -821,7 +821,7 @@ button,.bf-slot{-webkit-touch-callout:none;-webkit-tap-highlight-color:transpare
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pixel Fruit Piece">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon.png" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="pfp-build" content="pfp-2026121801"></head>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="pfp-build" content="pfp-2026121802"></head>
 <body><style>
 #bootPfp{position:fixed;inset:0;z-index:2147483646;background:#0a838c;color:#fff3c2;display:grid;place-content:center;text-align:center;padding:24px;font:bold 16px/1.6 monospace}
 #bootPfp b{font-size:clamp(21px,5vw,36px);text-shadow:3px 3px #633043;color:#ffd964}
@@ -830,7 +830,7 @@ button,.bf-slot{-webkit-touch-callout:none;-webkit-tap-highlight-color:transpare
 </style>
 <div id="bootPfp"><b>PIXEL FRUIT PIECE</b><span id="loadLine">Đang đọc dữ liệu trò chơi…</span><a hidden href="./">Mở lại bản ổn định</a></div>
 <script>
-const RELEASE=/*release*/{"version":"1.0.0","build":"2026121801","date":"2026-12-18","saveSchema":7,"compatibility":{"protocol":1,"minSave":3},"notes":{"vi":{"new":"Cài game, chơi offline, tải trước bản mới và chuyển nhân vật bằng JSON.","balance":"Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.","fixes":"Kiểm tra backup, chặn cập nhật khi đang chiến đấu và nhả điều khiển khi đổi ứng dụng."},"en":{"new":"Install the game, play offline, preload updates and transfer a captain via JSON.","balance":"EXP, Beli, damage and fruit odds are unchanged.","fixes":"Verified backups, safe update gates and input release when switching apps."}}}/*end*/;
+const RELEASE=/*release*/{"version":"1.0.1","build":"2026121802","date":"2026-12-18","saveSchema":7,"compatibility":{"protocol":1,"minSave":3},"notes":{"vi":{"new":"Nút Thử âm thanh trong Cài đặt phát hai nốt để kiểm tra loa.","balance":"Giữ nguyên EXP, Beli, sát thương và tỉ lệ quay trái.","fixes":"Thử mở lại âm thanh khi nhấc tay, khi quay lại từ ứng dụng khác và khi trình duyệt đóng phiên âm thanh."},"en":{"new":"Test sound in Settings plays two notes to check audio output.","balance":"EXP, Beli, damage and fruit odds are unchanged.","fixes":"Retry audio on touch release, app return and closed browser audio contexts."}}}/*end*/;
 const pfpTrial=new URLSearchParams(location.search).get('pfpTrial');
 let pfpBooted=false,pfpBroken=false,pfpPrompt=null;
 function pfpRecovery(){
@@ -1385,6 +1385,10 @@ html[data-input=keys] .keyTag{display:block}
           </div>
         </div>
 
+        <div class="bf-row px-3 py-2">
+          <button type="button" id="test-game-audio" class="bf-toggle-on px-3.5 py-1" style="min-height:40px" onclick="testGameAudio()">Thử âm thanh</button>
+          <div id="audio-feedback" class="text-xs text-slate-400" role="status" style="margin-top:5px">Phát hai nốt. Có thể phát cả khi máy ở chế độ Im lặng.</div>
+        </div>
         <div id="audio-mixer" class="bf-row px-3 py-2 flex flex-col gap-2.5">
           <div id="lbl-vol-head" class="font-bold text-yellow-300">Âm lượng</div>
           <div>
@@ -1705,13 +1709,45 @@ function unlockAudio(){
   src.onended=()=>src.disconnect();src.start(0);unlockAudio.done=true;
  }catch(err){unlockAudio.done=false}
 }
-for(const type of ['pointerdown','keydown'])document.addEventListener(type,unlockAudio,{capture:true,passive:true});
+// Some touch browsers grant activation only on release. Avoid replaying the click.
+for(const type of ['pointerdown','keydown','pointerup','touchend','click']){
+ document.addEventListener(type,()=>{
+  if(!document.hidden && (!unlockAudio.done || SoundFX.ctx?.state!=='running')) unlockAudio()
+ },{capture:true,passive:true})
+}
+function recoverVisibleAudio(){
+ if(!document.hidden && SoundFX.ctx && SoundFX.ctx.state!=='running') SoundFX.init()
+}
+window.addEventListener('pageshow',recoverVisibleAudio);
+window.addEventListener('focus',recoverVisibleAudio);
+function testGameAudio(){
+ const msg=document.getElementById('audio-feedback'),vi=state.settings.lang==='vi';
+ clearTimeout(testGameAudio.timer);
+ if(!state.settings.sfx){msg.textContent=vi?'Bật Âm thanh hiệu ứng rồi thử lại.':'Turn on Sound Effects and try again.';return}
+ if(!SFXPack.vol('volUI',1)){msg.textContent=vi?'Tăng Giao diện & khác rồi thử lại.':'Raise Interface & other and try again.';return}
+ // Request media playback only on explicit user action. Never request microphone access.
+ try{if(navigator.audioSession) navigator.audioSession.type='playback'}catch{}
+ unlockAudio();
+ const ac=SoundFX.ctx;
+ if(!ac){msg.textContent=vi?'Không mở được âm thanh. Hãy thử Safari hoặc Chrome.':'Audio unavailable. Try Safari or Chrome.';return}
+ const start=ac.currentTime;
+ msg.textContent=vi?'Thử hai nốt…':'Testing two notes…';
+ SoundFX.tone(523,'sine',.18,.12);
+ SoundFX.tone(784,'sine',.24,.11,null,.22);
+ testGameAudio.timer=setTimeout(()=>{
+  if(document.hidden||ac!==SoundFX.ctx)return;
+  if(ac.state!=='running'||ac.currentTime<=start){
+   msg.textContent=vi?'Âm thanh đang bị ngắt. Dừng cuộc gọi hoặc ứng dụng phát nhạc rồi thử lại.':'Audio paused. End calls or pause other media and retry.';
+  }else msg.textContent=vi?'Vẫn im? Tắt chế độ Im lặng và kiểm tra âm lượng, tai nghe Bluetooth.':'Still silent? Check silent mode, volume and Bluetooth output.';
+ },720)
+}
 
 document.addEventListener('pointerdown', e => {
   const btn = e.target.closest('button');
   if (!btn) return;
   SoundFX.init();
   const id = btn.id || '';
+  if(id==='test-game-audio')return;
   const skipIds = ['btn-jump','btn-dash','btn-soru','btn-buso','btn-ken','btn-crown','btn-quick-lock','btn-interact','strike'];
   if (!skipIds.includes(id) && !id.startsWith('cd-sk-') && !btn.closest('#skill-arc-container,.beltItem')) {
     SoundFX.uiClick();
@@ -2151,6 +2187,14 @@ const SoundFX = {
   ctx: null,
   musicClock:0,
   init() {
+    if(document.hidden)return;
+    if (this.ctx?.state==='closed') {
+      for(const loop of Object.values(SFXPack.loops)){loop.stopped=true;clearTimeout(loop.timer)}
+      Object.assign(SFXPack,{started:false,out:null,active:0,loops:{},bus:{},music:null});
+      SFXPack.lastStart.clear();
+      Object.assign(MusicPlayer,{node:null,cur:null,want:null,loading:{},failed:false});
+      this.ctx=null;unlockAudio.done=false;
+    }
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) try{this.ctx = new AC()}catch(e){return}
@@ -2645,8 +2689,9 @@ const SFXPack = {
       this.music = ctx.createGain(); this.music.connect(limiter);
       this.out = this.bus.ui;
       this.applyVolumes(true);
-    } catch (e) { return; }
+    } catch (e) { this.started=false;this.out=null;return; }
     Object.keys(SFX_PACK_DATA).forEach(name => {
+      if(this.buffers[name])return;
       try {
         const bin = atob(SFX_PACK_DATA[name]);
         const u8 = new Uint8Array(bin.length);
@@ -2695,7 +2740,7 @@ const SFXPack = {
         g.gain.setValueAtTime(level,t+span-Math.min(.014,span*.26));
         g.gain.linearRampToValueAtTime(0,t+span);
         src.connect(g); g.connect(this.bus[grp || 'ui'] || this.out);
-        src.onended=()=>{this.active=Math.max(0,this.active-1);src.disconnect();g.disconnect()};
+        src.onended=()=>{if(ctx===SoundFX.ctx)this.active=Math.max(0,this.active-1);src.disconnect();g.disconnect()};
         src.start(t,off);src.stop(t+span);
         this.active++;
       } catch (e) {}
@@ -2747,12 +2792,13 @@ const MusicPlayer = {
       const bin = atob(MUSIC_DATA[name]), u8 = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const done = b => {
+        if(ctx!==SoundFX.ctx)return;
         const cbs = this.loading[name] || []; delete this.loading[name];
         this.buf[name] = b; this.order = this.order.filter(n => n !== name); this.order.push(name);
         while (this.order.length > 3) { const old = this.order.find(n => n !== this.cur && n !== this.want); if (!old) break; delete this.buf[old]; this.order = this.order.filter(n => n !== old); }
         cbs.forEach(f => f());
       };
-      const fail = () => { delete this.loading[name]; this.failed = true; };
+      const fail = () => { if(ctx!==SoundFX.ctx)return; delete this.loading[name]; this.failed = true; };
       const pr = ctx.decodeAudioData(u8.buffer, done, fail);
       if (pr && pr.catch) pr.catch(() => {});
     } catch (e) { delete this.loading[name]; this.failed = true; }
@@ -2829,6 +2875,8 @@ function previewVolume(key) { // short sample after the slider is released, so t
 function syncAudioUI() {
   const vi = state.settings.lang === 'vi';
   const T = {
+    'test-game-audio': vi ? 'Thử âm thanh' : 'Test sound',
+    'audio-feedback': vi ? 'Phát hai nốt. Có thể phát cả khi máy ở chế độ Im lặng.' : 'Plays two notes, possibly even in silent mode.',
     'lbl-vol-head': vi ? 'Bảng chỉnh âm lượng' : 'Volume',
     'lbl-vol-music': vi ? 'Nhạc nền' : 'Music',
     'lbl-vol-music-sub': vi ? 'Nhạc theo đảo, biển, chiến đấu và boss' : 'Island, sea, battle & boss tracks',
@@ -3044,8 +3092,11 @@ function syncAudioUI() {
   };
   window.addEventListener('blur',()=>{releaseInputs();silence()});
   document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){gameLoop.playAt=null;releaseInputs();silence();SoundFX.ctx?.suspend()?.catch(()=>{});if(gameStarted)writeSave()}
-   else{lastTime=lastFrameRender=0;gameLoop.fpsAt=0;if(SoundFX.ctx)SoundFX.init()}
+   if(document.hidden){gameLoop.playAt=null;releaseInputs();silence();unlockAudio.done=false;
+    const ac=SoundFX.ctx;
+    if(ac?.state==='running')try{ac.suspend()?.then(()=>{if(ac===SoundFX.ctx)recoverVisibleAudio()}).catch(()=>{})}catch{}
+    if(gameStarted)writeSave()}
+   else{lastTime=lastFrameRender=0;gameLoop.fpsAt=0;recoverVisibleAudio()}
   });
 })();
 
