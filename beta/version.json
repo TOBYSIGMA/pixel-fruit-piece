@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "build": "2026121904",
+  "date": "2026-12-19",
+  "saveSchema": 8,
+  "compatibility": {
+    "protocol": 1,
+    "minSave": 3
+  },
+  "notes": {
+    "vi": {
+      "new": "Grand Line Online BETA • Thế giới chung cho nhóm thử nghiệm.",
+      "balance": "Solo giữ cân bằng cũ. Online thử nghiệm chia thưởng theo đóng góp.",
+      "fixes": "Bản lưu thử tách riêng, không ghi vào hồ sơ Solo."
+    },
+    "en": {
+      "new": "Grand Line Online BETA • Shared world for invited testers.",
+      "balance": "Solo unchanged. Contribution rewards online.",
+      "fixes": "Beta progress is isolated from Solo."
+    }
+  },
+  "cloudProtocol": 1,
+  "databaseVersion": 4,
+  "channel": "beta",
+  "networkProtocol": 2,
+  "resources": [
+    {
+      "path": "index.html",
+      "bytes": 6792241,
+      "sha256": "2bdde55b7cc727b5f3f8be0043754828d87baf00aa1b4dabd8ca372fa0c00c96"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 7110,
+      "sha256": "7ebcd692be726e706d700d4a96c1e7850ae086deee4cc855c49dd445fcfa5e24"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 600,
+      "sha256": "4ecd1c56f6720dbcf0d6a6539a2abefa6786d383ca2098df59d5dd1f388fe9f5"
+    },
+    {
+      "path": "favicon.png",
+      "bytes": 1904,
+      "sha256": "0ab581306ff3c0ee4659368d6340a17567cb9d3c6c012a9fa346333fb4a81b42"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 12394,
+      "sha256": "64fd3d79d142fe2a83bd1bf1d26974cadff46e6e05955ef0a9ecb9f5b7c7c68a"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 55394,
+      "sha256": "cd74f252c1dd7c2bd91dbed4056fec341bb424e027b2b08e39bf8db719f02df7"
+    },
+    {
+      "path": "icon-maskable.png",
+      "bytes": 46642,
+      "sha256": "f839ee05a10e4e2d8cd27007f140ca02bd91341c09bf304507bd70ea25b996a8"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 11328,
+      "sha256": "2b59b7821b0f5584018bef346320ce3949d24b5be928189d2c2e7900acd7be6f"
+    }
+  ],
+  "onlineOnly": {
+    "path": "admin.html",
+    "bytes": 190056,
+    "sha256": "d1012df202dbd12121bf5a823d5403b8937caf555915843a2be15c6bcc289d9a"
+  }
+}
