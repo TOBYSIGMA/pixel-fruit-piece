@@ -1,4 +1,4 @@
-// Pixel Fruit Piece 1.0.2 • protocol 1 • keep the prior verified cache during migration.
+// Pixel Fruit Piece • PWA protocol 1. Cloud API and admin.html always bypass this cache.
 const types={'index.html':/text\/html/i,'manifest.webmanifest':/(manifest\+json|application\/json|octet-stream)/i,'sw.js':/javascript/i,
  ...Object.fromEntries(['favicon','icon-192','icon-512','icon-maskable','apple-touch-icon'].map(n=>[n+'.png',/image\/png/i]))};
 const releaseFiles=Object.keys(types);

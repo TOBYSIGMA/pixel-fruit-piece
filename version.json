@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "build": "2026121901",
+  "version": "1.1.0",
+  "build": "2026121902",
   "date": "2026-12-19",
   "saveSchema": 8,
   "compatibility": {
@@ -9,21 +9,23 @@
   },
   "notes": {
     "vi": {
-      "new": "Chuyển Guest sang tài khoản trên máy, có sao lưu trước khi chuyển.",
-      "balance": "Tăng EXP nhiệm vụ 50–100%. Cân bằng quay, shop và trái trên đảo. Mỗi loại chỉ giữ 1 quả vật lý, trái dư cũ được chuẩn hóa, không bồi thường. Tạm khóa Trade.",
-      "fixes": "Đồng bộ khung hình khi đóng bàn phím, khôi phục âm thanh và thao tác chạm khi quay lại. Cải thiện kiểm tra save khi cập nhật."
+      "new": "Tài khoản Cloud tùy chọn, lưu nhiều thiết bị và quản trị qua Supabase.",
+      "balance": "Giữ nguyên cân bằng 1.0.2 và khóa Trade.",
+      "fixes": "Bàn phím tên trên iOS, Reset Audio, sao lưu trước đồng bộ và kiểm tra xung đột."
     },
     "en": {
-      "new": "Move Guest progress to a local profile with automatic backup.",
-      "balance": "Quest XP +50–100%. New fruit odds. Only one stored fruit per type. Old duplicates consolidated without compensation. Trade closed.",
-      "fixes": "Viewport, touch and audio recovery on mobile. Safer save migration."
+      "new": "Optional Cloud accounts, cross-device saves and Supabase administration.",
+      "balance": "1.0.2 balance retained. Trade remains closed.",
+      "fixes": "iOS name keyboard, Reset Audio, transfer backup and revision checks."
     }
   },
+  "cloudProtocol": 1,
+  "databaseVersion": 3,
   "resources": [
     {
       "path": "index.html",
-      "bytes": 6566170,
-      "sha256": "8739017225608d377cfd7d6c2add5dc518d9d31c04975480d457a243aa637738"
+      "bytes": 6766414,
+      "sha256": "c0fe8e579a1b758b5a59b99ed999d16d135d50c7d9455b7222fcf7d3f681e077"
     },
     {
       "path": "manifest.webmanifest",
@@ -32,8 +34,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 7112,
-      "sha256": "1c9eac3234a823ffa724c6b70446930cb4cb3c913031101ef989847c9a101e4d"
+      "bytes": 7110,
+      "sha256": "7ebcd692be726e706d700d4a96c1e7850ae086deee4cc855c49dd445fcfa5e24"
     },
     {
       "path": "favicon.png",
@@ -60,5 +62,10 @@
       "bytes": 11328,
       "sha256": "2b59b7821b0f5584018bef346320ce3949d24b5be928189d2c2e7900acd7be6f"
     }
-  ]
+  ],
+  "onlineOnly": {
+    "path": "admin.html",
+    "bytes": 187234,
+    "sha256": "359ac4b2e7d3ed9139f41669f4f03a7e51322ddf18b44f12bbd115becad77b31"
+  }
 }
