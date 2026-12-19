@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "build": "2026121902",
+  "version": "1.1.1",
+  "build": "2026121903",
   "date": "2026-12-19",
   "saveSchema": 8,
   "compatibility": {
@@ -9,14 +9,14 @@
   },
   "notes": {
     "vi": {
-      "new": "Tài khoản Cloud tùy chọn, lưu nhiều thiết bị và quản trị qua Supabase.",
-      "balance": "Giữ nguyên cân bằng 1.0.2 và khóa Trade.",
-      "fixes": "Bàn phím tên trên iOS, Reset Audio, sao lưu trước đồng bộ và kiểm tra xung đột."
+      "new": "Tạo & chơi với email và mật khẩu. Giữ nhân vật Guest hoặc Local đang chọn.",
+      "balance": "Giữ nguyên cân bằng v1.1.0.",
+      "fixes": "Kiểm tra hồ sơ trước khi liên kết, không tự thay thế bản Cloud đã có."
     },
     "en": {
-      "new": "Optional Cloud accounts, cross-device saves and Supabase administration.",
-      "balance": "1.0.2 balance retained. Trade remains closed.",
-      "fixes": "iOS name keyboard, Reset Audio, transfer backup and revision checks."
+      "new": "Create and play with an email and password. Keep your current Guest or Local character.",
+      "balance": "No balance changes.",
+      "fixes": "Checks the selected profile before linking and never replaces an existing Cloud save automatically."
     }
   },
   "cloudProtocol": 1,
@@ -24,8 +24,8 @@
   "resources": [
     {
       "path": "index.html",
-      "bytes": 6766414,
-      "sha256": "c0fe8e579a1b758b5a59b99ed999d16d135d50c7d9455b7222fcf7d3f681e077"
+      "bytes": 6772745,
+      "sha256": "6cbc6d0f3669fdcee18cb79aebe940b75eca5862364807000dbfcc829d34406c"
     },
     {
       "path": "manifest.webmanifest",
@@ -65,7 +65,7 @@
   ],
   "onlineOnly": {
     "path": "admin.html",
-    "bytes": 187234,
-    "sha256": "359ac4b2e7d3ed9139f41669f4f03a7e51322ddf18b44f12bbd115becad77b31"
+    "bytes": 187312,
+    "sha256": "7feed2b1d05abf92361f4492a0a24c096fa320ddbe3eb601e7ec5c1d74f4c621"
   }
 }
